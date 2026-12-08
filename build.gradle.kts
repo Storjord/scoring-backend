@@ -3,6 +3,7 @@ plugins {
 	kotlin("plugin.spring") version "2.4.21"
 	id("org.springframework.boot") version "4.2.0"
 	id("io.spring.dependency-management") version "1.1.7"
+	id("info.solidsoft.pitest") version "1.19.0"
 }
 
 group = "no.storjord"
@@ -37,4 +38,18 @@ kotlin {
 
 tasks.withType<Test> {
 	useJUnitPlatform()
+}
+
+// Mutation testing. Not part of check, because it reruns the tests for every
+// mutant. Run it with `gradlew pitest`; CI runs it on pull requests.
+pitest {
+	pitestVersion = "1.30.2"
+	junit5PluginVersion = "1.2.3"
+	targetClasses = setOf("no.storjord.scoring.*")
+	// main() only starts Spring, and no test calls it.
+	excludedClasses = setOf("no.storjord.scoring.ScoringBackendApplicationKt")
+	mutationThreshold = 100
+	failWhenNoMutations = false
+	timestampedReports = false
+	outputFormats = setOf("HTML", "XML")
 }

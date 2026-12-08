@@ -11,12 +11,15 @@ Scores a club's indoor archery competition. Two phones per target record the sam
 
 David competes in archery and owns the rules. When the spec is silent, or a rule is marked **Assumed** and your change depends on it, ask him. General archery knowledge is often wrong for this club. When he answers, update the spec in the same pull request.
 
-## Red, green, pull request
+## Seams, red, green, review, pull request
 
-1. Write one failing test named after the rule, such as `R15 lower value in each arrow position counts`. Run it and see it go red for the expected reason.
-2. Write the least code that turns it green.
-3. Repeat until the issue's rules are covered, then run the whole test suite.
-4. Open a pull request of at most 200 changed lines, tests and generated files not counted. Larger work becomes several pull requests, each one mergeable alone. In the description, list the rule ids covered and the one place a reviewer should look hardest.
+1. Before the first test of an issue, list the seams you will test: the public functions or endpoints the tests call. Agree them with David. Test only at those seams.
+2. Write one failing test named after the rule, such as `R15 lower value in each arrow position counts`. Run it and see it go red for the expected reason.
+3. Write the least code that turns it green.
+4. Repeat until the issue's rules are covered, then run `./gradlew check`.
+5. Run `/code-review` on the branch and refactor what it finds, keeping the tests green.
+6. Run `./gradlew pitest`. It needs every mutant killed. A surviving mutant means a missing test, or code that no test could tell apart from the mutant: add the test, or rewrite the code so that mutant isn't generated (for example `minOf(a, b)` instead of `if (a <= b) a else b`). Never exclude a mutant or lower the threshold without asking David.
+7. Open a pull request of at most 200 changed lines, tests and generated files not counted. Larger work becomes several pull requests, each one mergeable alone. In the description, list the rule ids covered and the one place a reviewer should look hardest.
 
 ## Architecture
 
