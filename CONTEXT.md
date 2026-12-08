@@ -1,0 +1,31 @@
+# Glossary
+
+Use these names in code, tests, issues and pages. The Norwegian column is for talking to the club.
+
+| Term | Meaning | Norwegian |
+|---|---|---|
+| **Competition** | One event, run by one organizer | Stevne |
+| **Round** | The 60 qualification arrows one archer shoots | Runde |
+| **End** | 3 arrows shot before walking to the target | Serie |
+| **Arrow value** | What one arrow scores, 0 to 10. A miss is 0, shown as M | Pilverdi |
+| **Target** | A numbered place in the hall with up to 4 archers. It has two phones | Skive |
+| **Slot** | One of the two places a phone can hold on a target | |
+| **Archer** | A person who shoots, with one bow type | Skytter |
+| **Bow type** | Recurve or compound | Bueklasse |
+| **Scorer** | A person who enters scores on one of the target's phones. Usually also an archer | Markør |
+| **Judge** | The person who settles disputes | Dommer |
+| **Organizer** | The person who sets up and runs the competition | Arrangør |
+| **Entry** | The 3 arrow values one phone recorded for one archer in one end | |
+| **Mismatch** | Two entries for the same archer and end that differ | |
+| **Dispute** | A mismatch that stops the target until a judge enters the score | |
+| **Offline confirmed** | An entry the archers checked by comparing screens, because a phone could not reach the server | |
+| **Settled** | An end with a score that counts | |
+| **Scorecard** | All 20 ends for one archer | Poengkort |
+| **Signed** | A scorecard that is final | |
+| **Ranking** | The ordered list for one bow type | Resultatliste |
+
+## Easily confused
+
+- **Mismatch and dispute:** every dispute is a mismatch. A mismatch on an offline confirmed entry is settled by the lowest value rule, so it is not a dispute.
+- **Entry and score:** a phone makes an entry. An end gets a score once it is settled.
+- **Settled and signed:** an end is settled. A scorecard is signed.
