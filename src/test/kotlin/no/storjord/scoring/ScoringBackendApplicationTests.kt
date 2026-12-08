@@ -8,6 +8,7 @@ class ScoringBackendApplicationTests {
 
 	@Test
 	fun contextLoads() {
+		// Passes when the Spring context starts.
 	}
 
 }
