@@ -3,6 +3,7 @@ plugins {
 	kotlin("plugin.spring") version "2.4.21"
 	id("org.springframework.boot") version "4.2.0"
 	id("io.spring.dependency-management") version "1.1.7"
+	id("org.jetbrains.kotlinx.kover") version "0.9.11"
 }
 
 group = "no.storjord"
@@ -37,4 +38,20 @@ kotlin {
 
 tasks.withType<Test> {
 	useJUnitPlatform()
+}
+
+kover {
+	reports {
+		filters {
+			excludes {
+				// main() only starts Spring, and no test calls it.
+				classes("no.storjord.scoring.ScoringBackendApplicationKt")
+			}
+		}
+		verify {
+			rule {
+				minBound(80)
+			}
+		}
+	}
 }
