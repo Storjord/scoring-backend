@@ -19,10 +19,15 @@ Use these names in code, tests, issues and pages. The Norwegian column is for ta
 | **Mismatch** | Two entries for the same archer and end that differ | |
 | **Dispute** | A mismatch that stops the target until a judge enters the score | |
 | **Offline confirmed** | An entry the archers checked by comparing screens, because a phone could not reach the server | |
+| **Comparison** | The result of comparing two entries: settled or a dispute | |
 | **Settled** | An end with a score that counts | |
-| **Scorecard** | All 20 ends for one archer | Poengkort |
+| **Score** | The 3 arrow values that count for a settled end, highest first | |
+| **Scorecard** | All 20 ends for one archer. During the round it holds the ends settled so far | Poengkort |
+| **Place** | One archer's row in a ranking: place, total, 10s and 9s | Plassering |
 | **Signed** | A scorecard that is final | |
 | **Ranking** | The ordered list for one bow type | Resultatliste |
+| **Cut** | The number of places in a ranking where a shared place is decided by a shoot-off | |
+| **Shoot-off** | One arrow each that decides a shared place within the cut | Shoot-off |
 
 ## Easily confused
 
