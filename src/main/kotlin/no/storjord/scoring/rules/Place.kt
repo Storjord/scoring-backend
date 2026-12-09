@@ -8,7 +8,7 @@ private val bestFirst = compareByDescending<Place> { it.total }
 	.thenByDescending { it.tens }
 	.thenByDescending { it.nines }
 
-/** R22, R23. Archers still tied share a place, and the next archer skips it: 1, 1, 3. */
+/** R22, R23. Archers still tied share a place, listed by name, and the next archer skips it: 1, 1, 3. */
 fun ranking(bowType: BowType, scorecards: List<Scorecard>): List<Place> {
 	val unplaced = scorecards.filter { it.archer.bowType == bowType }.map { card ->
 		val arrows = card.ends.flatMap { it.arrows }
@@ -16,5 +16,5 @@ fun ranking(bowType: BowType, scorecards: List<Scorecard>): List<Place> {
 	}
 	return unplaced
 		.map { row -> row.copy(place = 1 + unplaced.filter { bestFirst.compare(it, row) < 0 }.size) }
-		.sortedWith(bestFirst)
+		.sortedWith(bestFirst.thenBy { it.archer.name })
 }

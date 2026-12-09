@@ -68,8 +68,8 @@ In the second example, the judge enters 10, 9, 8. The end is settled with that s
 ## Ranking
 
 - **R22** Recurve and compound have separate rankings, ordered by total score.
-- **R23** Ties are broken by most 10s, then most 9s. Archers still tied share the place, and the next archer skips the shared places: 1, 1, 3. A shoot-off belongs to the finals version.
-- **R24 Assumed** The ranking counts settled ends during the round, and marks each archer as unsigned until their scorecard is signed.
+- **R23** Ties are broken by most 10s, then most 9s. Archers still tied share the place, listed by name, and the next archer skips the shared places: 1, 1, 3. Within the cut, they share it only until the shoot-off in R26.
+- **R24** The ranking counts settled ends during the round, and marks each archer as unsigned until their scorecard is signed.
 
 ### Worked example
 
@@ -78,6 +78,11 @@ In the second example, the judge enters 10, 9, 8. The end is settled with that s
 | Archer C | 550 | 23 | 24 | 1 |
 | Archer B | 550 | 22 | 27 | 2 |
 | Archer A | 550 | 22 | 26 | 3 |
+
+### Shoot-off
+
+- **R26** Archers who still share a place within the cut each shoot one arrow. The higher value takes the better place. If the values are the same, a judge decides which arrow is closer to the center.
+- **R27** The organizer sets the cut for each bow type as a number of places when setting up the competition, such as the places that go on to the finals. Bow types can have different cuts, since they can have different numbers of archers.
 
 ## Setup
 

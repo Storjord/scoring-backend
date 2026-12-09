@@ -26,6 +26,8 @@ Use these names in code, tests, issues and pages. The Norwegian column is for ta
 | **Place** | One archer's row in a ranking: place, total, 10s and 9s | Plassering |
 | **Signed** | A scorecard that is final | |
 | **Ranking** | The ordered list for one bow type | Resultatliste |
+| **Cut** | The number of places in a ranking where a shared place is decided by a shoot-off | |
+| **Shoot-off** | One arrow each that decides a shared place within the cut | Shoot-off |
 
 ## Easily confused
 

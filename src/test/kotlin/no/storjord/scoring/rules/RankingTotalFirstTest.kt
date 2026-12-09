@@ -15,4 +15,14 @@ class RankingTotalFirstTest {
 
 		assertEquals(listOf("Ada Pil", "Bo Streng"), names)
 	}
+
+	@Test
+	fun `R23 archers who share a place are listed by name`() {
+		val ends = List(20) { Score(listOf(9, 9, 9)) }
+		val cards = listOf("Cy Fjær", "Ada Pil", "Bo Streng").map { Scorecard(Archer(it, RECURVE), ends) }
+
+		val names = ranking(RECURVE, cards).map { it.archer.name }
+
+		assertEquals(listOf("Ada Pil", "Bo Streng", "Cy Fjær"), names)
+	}
 }

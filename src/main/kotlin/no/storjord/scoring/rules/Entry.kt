@@ -15,13 +15,22 @@ class Entry private constructor(val arrows: List<Int>, val offlineConfirmed: Boo
 }
 
 /** The 3 arrow values that count for a settled end, highest first. */
-data class Score(val arrows: List<Int>) {
+class Score(arrows: List<Int>) {
+	/** A copy, so a change to the caller's list can't break R2 or R3 later. */
+	val arrows: List<Int> = arrows.toList()
+
 	init {
-		requireOneEnd(arrows)
-		require(arrows == arrows.sortedDescending()) { "$arrows is not highest first" }
+		requireOneEnd(this.arrows)
+		require(this.arrows == this.arrows.sortedDescending()) { "${this.arrows} is not highest first" }
 	}
 
 	val total: Int get() = arrows.sum()
+
+	override fun equals(other: Any?): Boolean = other is Score && other.arrows == arrows
+
+	override fun hashCode(): Int = arrows.hashCode()
+
+	override fun toString(): String = "Score($arrows)"
 }
 
 /** R2, R3. */
