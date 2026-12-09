@@ -4,7 +4,7 @@ Scores a club's indoor archery competition. Two phones per target record the sam
 
 ## Read first
 
-- `docs/qualification-round-spec.md` before any change to behaviour. It holds the rules (R1 to R25). The work is tracked in GitHub Issues.
+- `docs/qualification-round-spec.md` before any change to behaviour. It holds the rules (R1 to R27). The work is tracked in GitHub Issues.
 - `CONTEXT.md` before naming a class, endpoint, table or page. Use its terms exactly.
 
 ## Rules come from the spec

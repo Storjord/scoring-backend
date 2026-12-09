@@ -4,7 +4,7 @@ How the engineering skills should consume this repo's domain documentation when 
 
 ## Before exploring, read these
 
-- **`docs/qualification-round-spec.md`**: the rules R1 to R25, before any change to behaviour. Cite rule ids in issues, test names and pull requests. Rules marked **Assumed** need David's confirmation before you rely on them.
+- **`docs/qualification-round-spec.md`**: the rules R1 to R27, before any change to behaviour. Cite rule ids in issues, test names and pull requests. Rules marked **Assumed** need David's confirmation before you rely on them.
 - **`CONTEXT.md`** at the repo root, or
 - **`CONTEXT-MAP.md`** at the repo root if it exists: it points at one `CONTEXT.md` per context. Read each one relevant to the topic.
 - **`docs/adr/`**: read ADRs that touch the area you're about to work in. In multi-context repos, also check `src/<context>/docs/adr/` for context-scoped decisions.
