@@ -5,6 +5,7 @@ plugins {
 	id("io.spring.dependency-management") version "1.1.7"
 	id("dev.detekt") version "2.0.0-alpha.7"
 	id("org.jetbrains.kotlinx.kover") version "0.9.11"
+	id("info.solidsoft.pitest") version "1.19.0"
 }
 
 group = "no.storjord"
@@ -65,4 +66,18 @@ kover {
 			}
 		}
 	}
+}
+
+// Mutation testing. Not part of check, because it reruns the tests for every
+// mutant. Run it with `gradlew pitest`; CI runs it on pull requests.
+pitest {
+	pitestVersion = "1.30.2"
+	junit5PluginVersion = "1.2.3"
+	targetClasses = setOf("no.storjord.scoring.*")
+	// main() only starts Spring, and no test calls it.
+	excludedClasses = setOf("no.storjord.scoring.ScoringBackendApplicationKt")
+	mutationThreshold = 100
+	failWhenNoMutations = false
+	timestampedReports = false
+	outputFormats = setOf("HTML", "XML")
 }
