@@ -3,6 +3,7 @@ plugins {
 	kotlin("plugin.spring") version "2.4.21"
 	id("org.springframework.boot") version "4.2.0"
 	id("io.spring.dependency-management") version "1.1.7"
+	id("dev.detekt") version "2.0.0-alpha.7"
 	id("org.jetbrains.kotlinx.kover") version "0.9.11"
 }
 
@@ -38,6 +39,16 @@ kotlin {
 
 tasks.withType<Test> {
 	useJUnitPlatform()
+}
+
+// Spring's dependency management pushes our Kotlin version onto detekt's
+// classpath. detekt must run on the Kotlin version it was built with.
+configurations.matching { it.name == "detekt" }.configureEach {
+	resolutionStrategy.eachDependency {
+		if (requested.group == "org.jetbrains.kotlin") {
+			useVersion(dev.detekt.gradle.plugin.getSupportedKotlinVersion())
+		}
+	}
 }
 
 kover {
