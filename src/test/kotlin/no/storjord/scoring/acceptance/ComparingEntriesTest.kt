@@ -8,7 +8,10 @@ import no.storjord.scoring.rules.compareEntries
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 
-/** Each test is a row of the worked examples in the spec, unless its name says otherwise. */
+/**
+ * The R13, R14 and first three R15 tests are rows of the worked examples in the spec.
+ * The "phone A alone" and "phone B alone" tests cover R15's "at least one is offline confirmed".
+ */
 class ComparingEntriesTest {
 
 	private val m = 0
@@ -61,7 +64,17 @@ class ComparingEntriesTest {
 	}
 
 	@Test
-	fun `R15 one offline confirmed entry is enough for the lower value rule`() {
+	fun `R15 phone A alone offline confirmed is enough for the lower value rule`() {
+		val result = compareEntries(
+			Entry.of(9, 9, 9, offlineConfirmed = true),
+			Entry.of(10, 9, 8),
+		)
+
+		assertEquals(Settled(Score(listOf(9, 9, 8))), result)
+	}
+
+	@Test
+	fun `R15 phone B alone offline confirmed is enough for the lower value rule`() {
 		val result = compareEntries(
 			Entry.of(10, 9, 8),
 			Entry.of(9, 9, 9, offlineConfirmed = true),
