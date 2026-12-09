@@ -20,6 +20,9 @@ jobs:
           java-version: 21
       - uses: gradle/actions/setup-gradle@v6
       - run: ./gradlew check --console=plain
+      # Mutation testing reruns the tests for every mutant, so only on pull requests.
+      - if: github.event_name == 'pull_request'
+        run: ./gradlew pitest --console=plain
       - if: failure()
         uses: actions/upload-artifact@v7
         with:
