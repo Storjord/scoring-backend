@@ -87,18 +87,6 @@ In the second example, the judge enters 10, 9, 8. The end is settled with that s
 
 Kotlin, Spring Boot and PostgreSQL. React and TypeScript for the pages. Two public GitHub repos: this one for the backend, and a separate one for the pages. This spec covers both. The scoring page keeps working offline, so any shared environment needs HTTPS.
 
-## Issues
+## Work
 
-Each issue is one pull request or more, and leaves something that runs.
-
-0. **Upgrade Java.** Change the Gradle toolchain from Java 17 to 21. Done when the test suite passes on 21.
-1. **Scoring rules.** Plain Kotlin, no database or web. Done when R1 to R4, R13 to R15, R22 and R23 pass, with every worked example as a test.
-2. **Set up a competition.** The organizer logs in, registers archers, places them on targets and prints codes. R7, R25 and the codes from R5.
-3. **Join a target.** Two browser profiles join, the third is refused. The rest of R5, and R6.
-4. **Enter scores online.** Both phones enter a full round with matching scores. R9 to R13.
-5. **Settle a dispute.** R14, R17 and R18.
-6. **Score offline.** A phone loses its connection for three ends, then uploads. R8, R15 and R16.
-7. **Sign and rank.** R19 to R24.
-8. **Simulated competition.** A script plays 60 archers with mismatches and offline phones, and checks the final ranking against scores it generated.
-
-Then test at the club: one target, two phones, paper alongside.
+This spec says what the system does. The work to build it is tracked in [GitHub Issues](https://github.com/Storjord/scoring-backend/issues), and each issue lists the rule ids it covers.

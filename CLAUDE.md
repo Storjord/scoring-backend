@@ -4,7 +4,7 @@ Scores a club's indoor archery competition. Two phones per target record the sam
 
 ## Read first
 
-- `docs/qualification-round-spec.md` before any change to behaviour. It holds the rules (R1 to R25) and the issues.
+- `docs/qualification-round-spec.md` before any change to behaviour. It holds the rules (R1 to R25). The work is tracked in GitHub Issues.
 - `CONTEXT.md` before naming a class, endpoint, table or page. Use its terms exactly.
 
 ## Rules come from the spec
@@ -12,6 +12,8 @@ Scores a club's indoor archery competition. Two phones per target record the sam
 David competes in archery and owns the rules. When the spec is silent, or a rule is marked **Assumed** and your change depends on it, ask him. General archery knowledge is often wrong for this club. When he answers, update the spec in the same pull request.
 
 ## Seams, red, green, review, pull request
+
+Each issue is one pull request or more, and leaves something that runs.
 
 1. Before the first test of an issue, list the seams you will test: the public functions or endpoints the tests call. Agree them with David. Test only at those seams.
 2. Write one failing test named after the rule, such as `R15 lower value in each arrow position counts`. Run it and see it go red for the expected reason.
@@ -29,3 +31,17 @@ David competes in archery and owns the rules. When the spec is silent, or a rule
 ## Public repo
 
 Invent all names in tests, seed data and screenshots. Real scores and club members stay in the database. Secrets come from environment variables.
+
+## Agent skills
+
+### Issue tracker
+
+Issues live in GitHub Issues for Storjord/scoring-backend, managed with the `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five default triage labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human` and `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `CONTEXT.md` and `docs/adr/` at the repo root, plus the rules in `docs/qualification-round-spec.md`. See `docs/agents/domain.md`.
