@@ -14,7 +14,7 @@ Out: team events, age classes, other bow types, paper scorecards, archer account
 
 ## Round and arrows
 
-- **R1** A round is 60 arrows at 18 m, shot in 20 ends of 3. The maximum is 600.
+- **R1** A round is 60 arrows at 18 m, shot in 20 ends of 3. The maximum is 600. A scorecard refuses a 21st end.
 - **R2** An arrow value is a whole number from 0 to 10. A miss is 0 and is shown as M.
 - **R3** An entry has exactly 3 arrows, stored from highest to lowest. The order typed does not matter.
 - **R4** Recurve and compound use the same calculation. Archers apply compound's inner 10 rule when they read the target, so the backend never adjusts a value.
@@ -68,7 +68,7 @@ In the second example, the judge enters 10, 9, 8. The end is settled with that s
 ## Ranking
 
 - **R22** Recurve and compound have separate rankings, ordered by total score.
-- **R23 Assumed** Ties are broken by most 10s, then most 9s. Archers still tied share the place. A shoot-off belongs to the finals version.
+- **R23** Ties are broken by most 10s, then most 9s. Archers still tied share the place, and the next archer skips the shared places: 1, 1, 3. A shoot-off belongs to the finals version.
 - **R24 Assumed** The ranking counts settled ends during the round, and marks each archer as unsigned until their scorecard is signed.
 
 ### Worked example
