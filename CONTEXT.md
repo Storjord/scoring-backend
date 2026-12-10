@@ -10,7 +10,13 @@ Use these names in code, tests, issues and pages. The Norwegian column is for ta
 | **Arrow value** | What one arrow scores, 0 to 10. A miss is 0, shown as M | Pilverdi |
 | **Target** | A numbered place in the hall with up to 4 archers. It has two phones | Skive |
 | **Slot** | One of the two places a phone can hold on a target | |
+| **Position** | An archer's letter on a target, A to D. It sets the order archers shoot and are scored in | |
+| **Target code** | 6 characters printed below a target's QR code. The QR code holds a link with the same code. Either one lets a phone take a slot | |
+| **Host target** | The neighbouring target whose phones also score a target with a single archer | |
 | **Archer** | A person who shoots, with one bow type | Skytter |
+| **Membership number** | The 4-digit Norwegian archery membership number that identifies an archer. It can start with 0. Names can repeat | Skytternummer |
+| **DNS** | Did not start: an archer who was registered but didn't show up | |
+| **DNF** | Did not finish: an archer who withdrew during the round | |
 | **Bow type** | Recurve or compound | Bueklasse |
 | **Scorer** | A person who enters scores on one of the target's phones. Usually also an archer | Markør |
 | **Judge** | The person who settles disputes | Dommer |

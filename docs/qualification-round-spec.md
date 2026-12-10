@@ -86,7 +86,12 @@ In the second example, the judge enters 10, 9, 8. The end is settled with that s
 
 ## Setup
 
-- **R25 Assumed** The organizer registers archers by name and bow type, and places up to 4 on each target. A target needs at least 2 people to score, so an archer alone is scored by someone else.
+- **R25** The organizer registers archers by name, bow type and membership number, and places 1 to 4 on each target, one at each position A to D. An archer alone on a target is scored on the phones of a neighbouring target the organizer chooses. That host target then also waits for that archer's end (R10), and the single archer's target has no target code.
+- **R28** A membership number is the 4-digit Norwegian archery membership number, and can start with 0. Names can repeat, but a membership number is registered only once in a competition.
+- **R29** The organizer sets the number of targets, and they are numbered 1 to n. The number can change during setup, but a target with archers can't be removed.
+- **R30** Anyone with an account can create a competition and becomes its organizer. The organizer gives the judge role in that competition to accounts, their own included. Being the organizer doesn't make someone a judge.
+- **R31** The organizer can delete an archer registered by mistake until the competition's first entry. After that, archers are never deleted. The organizer marks an archer who doesn't show up as DNS, and one who withdraws during the round as DNF.
+- **R32** A DNF archer no longer holds back their target (R10). DNF archers are listed below the placed archers, ordered by total. DNS archers come last, ordered by name. Neither gets a place number: the place shows DNF or DNS.
 
 ## Technology
 
