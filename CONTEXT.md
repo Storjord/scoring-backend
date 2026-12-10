@@ -19,11 +19,12 @@ Use these names in code, tests, issues and pages. The Norwegian column is for ta
 | **DNF** | Did not finish: an archer who withdrew during the round | |
 | **Bow type** | Recurve or compound | Bueklasse |
 | **Scorer** | A person who enters scores on one of the target's phones. Usually also an archer | Markør |
-| **Judge** | The person who settles disputes | Dommer |
-| **Organizer** | The person who sets up and runs the competition | Arrangør |
+| **Judge** | The person who calls disputed arrows in person. Has no device or account | Dommer |
+| **Organizer** | The person who sets up and runs the competition. The only one who logs in | Arrangør |
+| **Allowlist** | The Google accounts allowed to log in | |
 | **Entry** | The 3 arrow values one phone recorded for one archer in one end | |
 | **Mismatch** | Two entries for the same archer and end that differ | |
-| **Dispute** | A mismatch that stops the target until a judge enters the score | |
+| **Dispute** | A mismatch that stops the target until a judge calls the arrows and both phones enter the call | |
 | **Offline confirmed** | An entry the archers checked by comparing screens, because a phone could not reach the server | |
 | **Comparison** | The result of comparing two entries: settled or a dispute | |
 | **Settled** | An end with a score that counts | |
