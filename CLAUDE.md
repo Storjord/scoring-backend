@@ -21,11 +21,12 @@ Each issue is one pull request or more, and leaves something that runs.
 4. Repeat until the issue's rules are covered, then run `./gradlew check`.
 5. Run `/code-review` on the branch and refactor what it finds, keeping the tests green.
 6. Run `./gradlew pitest`. It needs every mutant killed. A surviving mutant means a missing test, or code that no test could tell apart from the mutant: add the test, or rewrite the code so that mutant isn't generated (for example `minOf(a, b)` instead of `if (a <= b) a else b`). Never exclude a mutant or lower the threshold without asking David.
-7. Open a pull request of at most 200 changed lines, tests and generated files not counted. Larger work becomes several pull requests, each one mergeable alone. In the description, list the rule ids covered and the one place a reviewer should look hardest.
+7. Open a pull request. Aim for under 200 changed lines, tests and generated files not counted. Larger work becomes several pull requests, each one mergeable alone. Go over only when splitting would leave a pull request that makes no sense alone, and say why in the description. In the description, list the rule ids covered and the one place a reviewer should look hardest.
 
 ## Architecture
 
-- Scoring rules are plain Kotlin with no Spring, database or clock. They take values and return values.
+- Scoring rules live in the `rules/` module: plain Kotlin with no Spring, database or clock. They take values and return values.
+- The Spring Boot application lives in `app/`, grouped by feature. See `docs/adr/0001-modules-and-feature-packages.md`.
 - The backend decides every score. The phone page, in a separate frontend repo, shows state and queues entries while offline.
 
 ## Public repo
