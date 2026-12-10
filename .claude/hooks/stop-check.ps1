@@ -1,9 +1,18 @@
-# Stop hook: runs `gradlew check` and sends Claude back once if it fails.
+# Stop hook: locks the acceptance tests again, then runs `gradlew check` and
+# sends Claude back once if it fails.
 # Claude Code passes the hook input as JSON on stdin. When stop_hook_active is
 # true, Claude is already continuing because of this hook, so it may stop now
 # and report the failure. That is the loop guard.
 
 $ErrorActionPreference = 'Stop'
+
+$projectDir = $env:CLAUDE_PROJECT_DIR
+if (-not $projectDir) {
+    $projectDir = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+}
+
+# An unlock of the acceptance tests lasts one turn. See block-acceptance-edits.ps1.
+Remove-Item -LiteralPath (Join-Path $projectDir '.claude/acceptance-unlocked') -Force -ErrorAction SilentlyContinue
 
 $hookInput = $null
 try {
@@ -15,10 +24,6 @@ if ($hookInput -and $hookInput.stop_hook_active) {
     exit 0
 }
 
-$projectDir = $env:CLAUDE_PROJECT_DIR
-if (-not $projectDir) {
-    $projectDir = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
-}
 # cmd inherits the process directory, not PowerShell's location, so set both.
 Set-Location $projectDir
 [Environment]::CurrentDirectory = $projectDir
