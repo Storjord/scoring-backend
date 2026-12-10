@@ -25,5 +25,5 @@ Competitions, targets, entries and scorecards must survive a restart. The app ru
 ## Consequences
 
 - `./gradlew check` needs Docker running.
-- Saving an entity with a new assigned id makes Spring Data run a select before the insert, because it can't tell the entity is new. Acceptable at this scale. Implement `Persistable` if it ever matters.
+- Spring Data can't tell an entity with an assigned id is new, so `save()` merges: a select, then an insert or an update. Saving a new entity with an id that already exists overwrites the stored row without an error. Harmless while the server makes every id with `UUID.randomUUID()`. If an endpoint ever takes an id from a client, implement `Persistable` so a duplicate fails.
 - Versions to revisit, including `postgres:18`, are tracked in #23.

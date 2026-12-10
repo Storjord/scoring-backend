@@ -35,7 +35,7 @@ $tail = $output |
     Select-Object -Last 60
 $reason = "gradlew check failed. Fix it, or if you can't, stop and tell David what is failing.`n`n"
 # The database tests need Docker for Testcontainers.
-if ($output -match 'Docker') {
+if ($output -match 'DockerClientProviderStrategy|valid Docker environment') {
     $reason += "Is Docker running? The database tests start PostgreSQL with Testcontainers.`n`n"
 }
 $reason += ($tail -join "`n")
