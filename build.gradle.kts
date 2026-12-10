@@ -66,6 +66,9 @@ subprojects {
 		junit5PluginVersion = "1.2.3"
 		targetClasses = setOf("no.storjord.scoring.*")
 		mutationThreshold = 100
+		// Kotlin adds null checks to values from Java code. They can never fail,
+		// so no test can kill a mutant that removes one. David agreed (#3).
+		avoidCallsTo = setOf("kotlin.jvm.internal")
 		failWhenNoMutations = false
 		timestampedReports = false
 		outputFormats = setOf("HTML", "XML")
