@@ -3,6 +3,7 @@ package no.storjord.scoring.competition
 import jakarta.validation.Valid
 import jakarta.validation.constraints.NotBlank
 import jakarta.validation.constraints.NotNull
+import jakarta.validation.constraints.Size
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PathVariable
@@ -16,7 +17,7 @@ import java.time.LocalDate
 import java.util.UUID
 
 class NewCompetition(
-	@field:NotBlank val name: String?,
+	@field:NotBlank @field:Size(max = 100) val name: String?,
 	@field:NotNull val date: LocalDate?,
 )
 
@@ -36,7 +37,8 @@ class CompetitionController(private val competitions: CompetitionRepository) {
 		return ResponseEntity.created(URI.create("/api/competitions/${entity.id}")).body(Competition(entity))
 	}
 
+	// Another organizer's competition answers as if it didn't exist (R33).
 	@GetMapping("/{id}")
-	fun find(@PathVariable id: UUID): ResponseEntity<Competition> =
-		ResponseEntity.of(competitions.findById(id).map(::Competition))
+	fun find(@PathVariable id: UUID, organizer: Principal): ResponseEntity<Competition> =
+		ResponseEntity.of(competitions.findByIdAndOrganizer(id, organizer.name).map(::Competition))
 }

@@ -90,6 +90,7 @@ In the second example, the judge calls 10, 9, 8 and the scorers type it on both 
 - **R28** A membership number is the 4-digit Norwegian archery membership number, and can start with 0. Names can repeat, but a membership number is registered only once in a competition.
 - **R29** The organizer sets the number of targets, and they are numbered 1 to n. The number can change during setup, but a target with archers can't be removed.
 - **R30** Anyone who can log in (R7) can create a competition and becomes its organizer. There is no judge role in the system.
+- **R33** Only a competition's organizer can read it. To anyone else it answers the same as a competition that doesn't exist.
 - **R31** The organizer can delete an archer registered by mistake until the competition's first entry. After that, archers are never deleted. The organizer marks an archer who doesn't show up as DNS, and one who withdraws during the round as DNF.
 - **R32** A DNF archer no longer holds back their target (R10). DNF archers are listed below the placed archers, ordered by total. DNS archers come last, ordered by name. Neither gets a place number: the place shows DNF or DNS.
 
