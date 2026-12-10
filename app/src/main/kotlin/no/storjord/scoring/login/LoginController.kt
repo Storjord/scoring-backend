@@ -11,6 +11,7 @@ import org.springframework.security.core.context.SecurityContextHolder
 import org.springframework.security.web.authentication.session.ChangeSessionIdAuthenticationStrategy
 import org.springframework.security.web.context.SecurityContextRepository
 import org.springframework.security.web.csrf.CsrfAuthenticationStrategy
+import org.springframework.security.web.csrf.CsrfToken
 import org.springframework.security.web.csrf.CsrfTokenRepository
 import org.springframework.web.bind.annotation.ExceptionHandler
 import org.springframework.web.bind.annotation.PostMapping
@@ -41,6 +42,9 @@ class LoginController(
 		)
 		sessionIds.onAuthentication(authentication, request, response)
 		csrf.onAuthentication(authentication, request, response)
+		// Reading the new token makes the response set its cookie, so the
+		// frontend's next call has one.
+		(request.getAttribute(CsrfToken::class.java.name) as CsrfToken).token
 		val context = SecurityContextHolder.createEmptyContext()
 		context.authentication = authentication
 		contexts.saveContext(context, request, response)

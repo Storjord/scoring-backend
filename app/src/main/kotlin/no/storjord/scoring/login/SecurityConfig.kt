@@ -54,6 +54,8 @@ class SecurityConfig {
 				it.csrfTokenRepository(csrfTokens)
 			}
 			.securityContext { it.securityContextRepository(contexts) }
+			// Nothing redirects after login, so don't keep a session per refused call.
+			.requestCache { it.disable() }
 			.exceptionHandling { it.authenticationEntryPoint(HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)) }
 			.logout {
 				it.logoutUrl("/api/logout")
