@@ -1,0 +1,29 @@
+# 2. PostgreSQL through Spring Data JPA, with a Flyway-owned schema
+
+Date: 2026-12-10. Status: accepted. Issue: #22.
+
+## Context
+
+Competitions, targets, entries and scorecards must survive a restart. The app runs at one club, with few concurrent users.
+
+## Decision
+
+**PostgreSQL, through Spring Data JPA.** Repositories are Spring Data interfaces inside each feature package (ADR 0001). Entities take the `Entity` suffix and stay inside their feature.
+
+**Flyway owns the schema.** Each change is a new `V<n>__<description>.sql` file in `app/src/main/resources/db/migration/`. Tables and columns are singular snake case, such as `competition`. Hibernate never changes the schema: `ddl-auto=validate` stops the app when an entity doesn't match it.
+
+**`open-in-view=false`.** A request can't load data lazily after the service returns. The service loads what it needs and returns `rules` values or response data.
+
+**UUID ids, assigned by the application.** An entity has its id before it is saved, and ids don't reveal how many rows exist.
+
+**Connection settings from environment variables:** `DATABASE_URL`, `DATABASE_USERNAME` and `DATABASE_PASSWORD`. The defaults match `compose.yaml`, which starts `postgres:18` for local runs.
+
+**Tests run against real PostgreSQL** through Testcontainers, locally and in CI, not an in-memory database. They need Docker and fail at once without it, and the Stop hook then asks whether Docker is running.
+
+**Pitest has no exclusions for entities.** Mutants in entity getters must be killed by tests at the agreed seams, such as a repository round trip. Revisit with data from #3: if entities produce mutants that only trivial tests could kill, ask David before excluding them.
+
+## Consequences
+
+- `./gradlew check` needs Docker running.
+- Saving an entity with a new assigned id makes Spring Data run a select before the insert, because it can't tell the entity is new. Acceptable at this scale. Implement `Persistable` if it ever matters.
+- Versions to revisit, including `postgres:18`, are tracked in #23.

@@ -1,0 +1,21 @@
+# The local database. Start it with: docker compose up -d --wait
+# The credentials match the defaults in app/src/main/resources/application.properties.
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: scoring
+      POSTGRES_USER: scoring
+      POSTGRES_PASSWORD: scoring
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U scoring -d scoring"]
+      interval: 2s
+      timeout: 5s
+      retries: 15
+
+volumes:
+  postgres-data:
