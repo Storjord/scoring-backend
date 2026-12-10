@@ -1,83 +1,72 @@
+import info.solidsoft.gradle.pitest.PitestPluginExtension
+import kotlinx.kover.gradle.plugin.dsl.KoverProjectExtension
+import org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension
+
+// Shared build settings. Each module adds its own dependencies:
+// rules/ is plain Kotlin, app/ is the Spring Boot application. See ADR 0001.
 plugins {
-	kotlin("jvm") version "2.4.21"
-	kotlin("plugin.spring") version "2.4.21"
-	id("org.springframework.boot") version "4.2.0"
-	id("io.spring.dependency-management") version "1.1.7"
-	id("dev.detekt") version "2.0.0-alpha.7"
-	id("org.jetbrains.kotlinx.kover") version "0.9.11"
-	id("info.solidsoft.pitest") version "1.19.0"
+	kotlin("jvm") version "2.4.21" apply false
+	kotlin("plugin.spring") version "2.4.21" apply false
+	id("org.springframework.boot") version "4.2.0" apply false
+	id("io.spring.dependency-management") version "1.1.7" apply false
+	id("dev.detekt") version "2.0.0-alpha.7" apply false
+	id("org.jetbrains.kotlinx.kover") version "0.9.11" apply false
+	id("info.solidsoft.pitest") version "1.19.0" apply false
 }
 
-group = "no.storjord"
-version = "0.0.1-SNAPSHOT"
+subprojects {
+	apply(plugin = "org.jetbrains.kotlin.jvm")
+	apply(plugin = "dev.detekt")
+	apply(plugin = "org.jetbrains.kotlinx.kover")
+	apply(plugin = "info.solidsoft.pitest")
 
-java {
-	toolchain {
-		languageVersion = JavaLanguageVersion.of(21)
+	group = "no.storjord"
+	version = "0.0.1-SNAPSHOT"
+
+	repositories {
+		mavenCentral()
 	}
-}
 
-repositories {
-	mavenCentral()
-}
-
-dependencies {
-	implementation("org.springframework.boot:spring-boot-starter-validation")
-	implementation("org.springframework.boot:spring-boot-starter-webmvc")
-	implementation("org.jetbrains.kotlin:kotlin-reflect")
-	implementation("tools.jackson.module:jackson-module-kotlin")
-	testImplementation("org.springframework.boot:spring-boot-starter-validation-test")
-	testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
-	testImplementation("org.jetbrains.kotlin:kotlin-test-junit5")
-	testRuntimeOnly("org.junit.platform:junit-platform-launcher")
-}
-
-kotlin {
-	compilerOptions {
-		freeCompilerArgs.addAll("-Xjsr305=strict", "-Xemit-jvm-type-annotations")
-	}
-}
-
-tasks.withType<Test> {
-	useJUnitPlatform()
-}
-
-// Spring's dependency management pushes our Kotlin version onto detekt's
-// classpath. detekt must run on the Kotlin version it was built with.
-configurations.matching { it.name == "detekt" }.configureEach {
-	resolutionStrategy.eachDependency {
-		if (requested.group == "org.jetbrains.kotlin") {
-			useVersion(dev.detekt.gradle.plugin.getSupportedKotlinVersion())
+	configure<JavaPluginExtension> {
+		toolchain {
+			languageVersion = JavaLanguageVersion.of(21)
 		}
 	}
-}
 
-kover {
-	reports {
-		filters {
-			excludes {
-				// main() only starts Spring, and no test calls it.
-				classes("no.storjord.scoring.ScoringBackendApplicationKt")
-			}
+	configure<KotlinJvmProjectExtension> {
+		compilerOptions {
+			freeCompilerArgs.addAll("-Xjsr305=strict", "-Xemit-jvm-type-annotations")
 		}
-		verify {
-			rule {
-				minBound(80)
+	}
+
+	dependencies {
+		"testImplementation"("org.jetbrains.kotlin:kotlin-test-junit5")
+		"testRuntimeOnly"("org.junit.platform:junit-platform-launcher")
+	}
+
+	tasks.withType<Test> {
+		useJUnitPlatform()
+	}
+
+	configure<KoverProjectExtension> {
+		reports {
+			verify {
+				rule {
+					minBound(80)
+				}
 			}
 		}
 	}
-}
 
-// Mutation testing. Not part of check, because it reruns the tests for every
-// mutant. Run it with `gradlew pitest`; CI runs it on pull requests.
-pitest {
-	pitestVersion = "1.30.2"
-	junit5PluginVersion = "1.2.3"
-	targetClasses = setOf("no.storjord.scoring.*")
-	// main() only starts Spring, and no test calls it.
-	excludedClasses = setOf("no.storjord.scoring.ScoringBackendApplicationKt")
-	mutationThreshold = 100
-	failWhenNoMutations = false
-	timestampedReports = false
-	outputFormats = setOf("HTML", "XML")
+	// Mutation testing. Not part of check, because it reruns the tests for every
+	// mutant. Run it with `gradlew pitest`; CI runs it on pull requests.
+	configure<PitestPluginExtension> {
+		pitestVersion = "1.30.2"
+		junit5PluginVersion = "1.2.3"
+		targetClasses = setOf("no.storjord.scoring.*")
+		mutationThreshold = 100
+		failWhenNoMutations = false
+		timestampedReports = false
+		outputFormats = setOf("HTML", "XML")
+	}
 }

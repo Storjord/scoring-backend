@@ -9,6 +9,7 @@ const p = (...parts) => [root, ...parts].join('\\');
 const cases = [
   ['deny', 'Edit acceptance/X.kt', { tool_name: 'Edit', tool_input: { file_path: p('src', 'test', 'kotlin', 'no', 'storjord', 'scoring', 'acceptance', 'X.kt') } }],
   ['deny', 'Write acceptance/deeper/Y.kt', { tool_name: 'Write', tool_input: { file_path: p('src', 'test', 'kotlin', 'no', 'storjord', 'scoring', 'acceptance', 'deeper', 'Y.kt') } }],
+  ['deny', 'Edit rules/src/test/.../acceptance/X.kt', { tool_name: 'Edit', tool_input: { file_path: p('rules', 'src', 'test', 'kotlin', 'no', 'storjord', 'scoring', 'acceptance', 'X.kt') } }],
   ['deny', 'Edit src/test/kotlin/acceptance/Z.kt', { tool_name: 'Edit', tool_input: { file_path: p('src', 'test', 'kotlin', 'acceptance', 'Z.kt') } }],
   ['deny', 'Edit forward slashes, ACCEPTANCE upper case', { tool_name: 'Edit', tool_input: { file_path: 'C:/example/scoring-backend/src/test/kotlin/no/ACCEPTANCE/X.kt' } }],
   ['deny', 'NotebookEdit acceptance/n.ipynb', { tool_name: 'NotebookEdit', tool_input: { notebook_path: p('src', 'test', 'kotlin', 'acceptance', 'n.ipynb') } }],
