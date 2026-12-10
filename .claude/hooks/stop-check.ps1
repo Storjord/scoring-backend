@@ -33,8 +33,12 @@ if ($LASTEXITCODE -eq 0) {
 $tail = $output |
     Where-Object { $_ -and $_ -notmatch '^> Task .* (UP-TO-DATE|NO-SOURCE|SKIPPED)$' } |
     Select-Object -Last 60
-$reason = "gradlew check failed. Fix it, or if you can't, stop and tell David what is failing.`n`n" +
-    ($tail -join "`n")
+$reason = "gradlew check failed. Fix it, or if you can't, stop and tell David what is failing.`n`n"
+# The database tests need Docker for Testcontainers.
+if ($output -match 'DockerClientProviderStrategy|valid Docker environment') {
+    $reason += "Is Docker running? The database tests start PostgreSQL with Testcontainers.`n`n"
+}
+$reason += ($tail -join "`n")
 
 [Console]::Out.Write((@{ decision = 'block'; reason = $reason } | ConvertTo-Json -Compress))
 exit 0

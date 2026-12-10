@@ -1,17 +1,38 @@
 plugins {
 	kotlin("plugin.spring")
+	kotlin("plugin.jpa")
 	id("org.springframework.boot")
 	id("io.spring.dependency-management")
 }
 
 dependencies {
 	implementation(project(":rules"))
+	implementation("org.springframework.boot:spring-boot-starter-data-jpa")
+	implementation("org.springframework.boot:spring-boot-starter-flyway")
+	implementation("org.flywaydb:flyway-database-postgresql")
 	implementation("org.springframework.boot:spring-boot-starter-validation")
 	implementation("org.springframework.boot:spring-boot-starter-webmvc")
 	implementation("org.jetbrains.kotlin:kotlin-reflect")
 	implementation("tools.jackson.module:jackson-module-kotlin")
+	runtimeOnly("org.postgresql:postgresql")
+	// bootRun starts compose.yaml and connects to it. Not packaged in the jar.
+	developmentOnly("org.springframework.boot:spring-boot-docker-compose")
 	testImplementation("org.springframework.boot:spring-boot-starter-validation-test")
 	testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
+	testImplementation("org.springframework.boot:spring-boot-testcontainers")
+	testImplementation("org.testcontainers:testcontainers-postgresql")
+}
+
+// bootRun runs in app/, and compose.yaml is at the repo root.
+tasks.bootRun {
+	systemProperty("spring.docker.compose.file", rootProject.file("compose.yaml").path)
+}
+
+// Hibernate subclasses entities for lazy loading, and Kotlin classes are final.
+allOpen {
+	annotation("jakarta.persistence.Entity")
+	annotation("jakarta.persistence.MappedSuperclass")
+	annotation("jakarta.persistence.Embeddable")
 }
 
 // Spring's dependency management pushes our Kotlin version onto detekt's
