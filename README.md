@@ -13,14 +13,13 @@ You need JDK 21 and Docker. Gradle comes with the wrapper.
    ./gradlew check
    ```
 
-3. To run the application, start the local database, then the app:
+3. To run the application:
 
    ```sh
-   docker compose up -d --wait
    ./gradlew :app:bootRun
    ```
 
-   The app connects with the defaults in `compose.yaml`. Anywhere else, set `DATABASE_URL`, `DATABASE_USERNAME` and `DATABASE_PASSWORD`.
+   It starts the local database from `compose.yaml` and connects to it. Stop the database with `docker compose down`. Anywhere else, set `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` and `SPRING_DATASOURCE_PASSWORD`; without them the app refuses to start.
 
 4. Before a pull request, run mutation testing. It needs every mutant killed:
 

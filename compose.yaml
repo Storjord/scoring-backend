@@ -1,5 +1,6 @@
-# The local database. Start it with: docker compose up -d --wait
-# The credentials match the defaults in app/src/main/resources/application.properties.
+# The local database. `./gradlew :app:bootRun` starts it and connects to it
+# through Spring Boot's Docker Compose support. These credentials are only for
+# this local database, which listens on localhost.
 services:
   postgres:
     image: postgres:18
