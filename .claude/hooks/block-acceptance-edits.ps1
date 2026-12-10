@@ -1,6 +1,6 @@
 # PreToolUse hook: denies file edits under src/test/kotlin/**/acceptance/**.
 # David approves acceptance tests, so Claude may not change them unless he asks.
-# To allow it for one turn, David runs `! New-Item .claude/acceptance-unlocked`.
+# To allow it for one turn, David runs `! touch .claude/acceptance-unlocked`.
 # The Stop hook deletes that file when Claude's turn ends. Claude may never
 # write the unlock file itself.
 # Claude Code passes the tool call as JSON on stdin. File tools put the path in
@@ -37,7 +37,7 @@ if (-not $path) {
 # Windows paths arrive with backslashes. -match ignores case, like Windows does.
 $normalized = $path -replace '\\', '/'
 if ($normalized -match '(^|/)\.claude/acceptance-unlocked$') {
-    Deny-Edit "Only David unlocks acceptance tests. Ask him to run: ! New-Item .claude/acceptance-unlocked"
+    Deny-Edit "Only David unlocks acceptance tests. Ask him to run: ! touch .claude/acceptance-unlocked"
 }
 if ($normalized -notmatch '(^|/)src/test/kotlin/(.+/)?acceptance/') {
     exit 0
@@ -51,4 +51,4 @@ if (Test-Path -LiteralPath (Join-Path $projectDir '.claude/acceptance-unlocked')
     exit 0
 }
 
-Deny-Edit "Acceptance tests under src/test/kotlin/**/acceptance/ are approved by David. Don't change them; ask him instead. If he wants you to, he unlocks them for one turn with: ! New-Item .claude/acceptance-unlocked"
+Deny-Edit "Acceptance tests under src/test/kotlin/**/acceptance/ are approved by David. Don't change them; ask him instead. If he wants you to, he unlocks them for one turn with: ! touch .claude/acceptance-unlocked"

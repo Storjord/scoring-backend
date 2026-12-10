@@ -16,7 +16,7 @@ David competes in archery and owns the rules. When the spec is silent, or a rule
 Each issue is one pull request or more, and leaves something that runs.
 
 1. Before the first test of an issue, list the seams you will test: the public functions or endpoints the tests call. Agree them with David. Test only at those seams.
-2. Write one failing test named after the rule, such as `R15 lower value in each arrow position counts`. Run it and see it go red for the expected reason. Tests under `src/test/kotlin/**/acceptance/` are David's: a hook blocks edits to them. Change one only when he asks and has unlocked them for that turn with `! New-Item .claude/acceptance-unlocked`. Never create that file yourself, by any tool.
+2. Write one failing test named after the rule, such as `R15 lower value in each arrow position counts`. Run it and see it go red for the expected reason. Tests under `src/test/kotlin/**/acceptance/` are David's: a hook blocks edits to them. Change one only when he asks and has unlocked them for that turn with `! touch .claude/acceptance-unlocked`. Never create that file yourself, by any tool.
 3. Write the least code that turns it green.
 4. Repeat until the issue's rules are covered, then run `./gradlew check`.
 5. Run `/code-review` on the branch and refactor what it finds, keeping the tests green.
