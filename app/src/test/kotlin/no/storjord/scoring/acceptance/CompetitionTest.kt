@@ -16,8 +16,8 @@ import kotlin.test.assertNotNull
 @Import(PostgresContainer::class)
 class CompetitionTest(
 	@LocalServerPort private val port: Int,
-	@Value("\${admin.username}") private val username: String,
-	@Value("\${admin.password}") private val password: String,
+	@Value("\${organizer.username}") private val username: String,
+	@Value("\${organizer.password}") private val password: String,
 ) {
 
 	private lateinit var api: Api

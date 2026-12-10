@@ -23,8 +23,8 @@ import kotlin.test.assertTrue
 @Import(PostgresContainer::class)
 class LoginTest(
 	@LocalServerPort private val port: Int,
-	@Value("\${admin.username}") private val username: String,
-	@Value("\${admin.password}") private val password: String,
+	@Value("\${organizer.username}") private val username: String,
+	@Value("\${organizer.password}") private val password: String,
 	@Autowired @Qualifier("requestMappingHandlerMapping")
 	private val handlerMapping: RequestMappingHandlerMapping,
 ) {

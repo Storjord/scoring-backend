@@ -64,15 +64,15 @@ class SecurityConfig {
 			.build()
 
 	/**
-	 * The one account, from ADMIN_USERNAME and ADMIN_PASSWORD, with no defaults.
+	 * The one account, from ORGANIZER_USERNAME and ORGANIZER_PASSWORD, with no defaults.
 	 * Only the BCrypt hash of the password is kept.
 	 */
 	@Bean
 	fun authenticationManager(environment: Environment): AuthenticationManager {
-		val username = environment.getProperty("admin.username")
-		val password = environment.getProperty("admin.password")
-		check(!username.isNullOrBlank()) { "Set ADMIN_USERNAME to the organizer's username" }
-		check(!password.isNullOrBlank()) { "Set ADMIN_PASSWORD to the organizer's password" }
+		val username = environment.getProperty("organizer.username")
+		val password = environment.getProperty("organizer.password")
+		check(!username.isNullOrBlank()) { "Set ORGANIZER_USERNAME to the organizer's username" }
+		check(!password.isNullOrBlank()) { "Set ORGANIZER_PASSWORD to the organizer's password" }
 		val encoder = BCryptPasswordEncoder()
 		val account = User.withUsername(username).password(encoder.encode(password)).build()
 		val provider = DaoAuthenticationProvider(InMemoryUserDetailsManager(account))

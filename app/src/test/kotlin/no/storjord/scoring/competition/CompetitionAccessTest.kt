@@ -18,8 +18,8 @@ import kotlin.test.assertEquals
 @Import(PostgresContainer::class)
 class CompetitionAccessTest(
 	@LocalServerPort private val port: Int,
-	@Value("\${admin.username}") private val username: String,
-	@Value("\${admin.password}") private val password: String,
+	@Value("\${organizer.username}") private val username: String,
+	@Value("\${organizer.password}") private val password: String,
 	@Autowired private val competitions: CompetitionRepository,
 ) {
 

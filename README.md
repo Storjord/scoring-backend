@@ -16,12 +16,12 @@ You need JDK 21 and Docker. Gradle comes with the wrapper.
 3. To run the application:
 
    ```sh
-   export ADMIN_USERNAME=organizer
-   export ADMIN_PASSWORD=pick-anything-local
+   export ORGANIZER_USERNAME=organizer
+   export ORGANIZER_PASSWORD=pick-anything-local
    ./gradlew :app:bootRun
    ```
 
-   In PowerShell, set them with `$env:ADMIN_USERNAME = "organizer"` and `$env:ADMIN_PASSWORD = "pick-anything-local"`. They are the one account that can log in, kept in memory, not in the database; more accounts come in #27. Without them the app refuses to start. The app listens on `http://localhost:8080`. See [Using the API locally](#using-the-api-locally).
+   In PowerShell, set them with `$env:ORGANIZER_USERNAME = "organizer"` and `$env:ORGANIZER_PASSWORD = "pick-anything-local"`. They are the one account that can log in, kept in memory, not in the database; more accounts come in #27. Without them the app refuses to start. The app listens on `http://localhost:8080`. See [Using the API locally](#using-the-api-locally).
 
    It starts the local database from `compose.yaml` and connects to it. Stop the database with `docker compose down`. Anywhere else, set `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` and `SPRING_DATASOURCE_PASSWORD`; without them the app refuses to start.
 
@@ -42,7 +42,7 @@ Every call except GET also needs a CSRF token. Every response sets it in the `XS
 curl -s -o /dev/null -c jar -b jar http://localhost:8080/api/competitions/00000000-0000-0000-0000-000000000000
 TOKEN=$(awk '$6=="XSRF-TOKEN"{print $7}' jar)
 
-# Log in with ADMIN_USERNAME and ADMIN_PASSWORD: 204
+# Log in with ORGANIZER_USERNAME and ORGANIZER_PASSWORD: 204
 curl -i -c jar -b jar -H "X-XSRF-TOKEN: $TOKEN" -H "Content-Type: application/json" \
   -d '{"username":"organizer","password":"pick-anything-local"}' \
   http://localhost:8080/api/login

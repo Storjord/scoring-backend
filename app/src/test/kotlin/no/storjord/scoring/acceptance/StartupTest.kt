@@ -39,24 +39,24 @@ class StartupTest(@Autowired private val database: JdbcConnectionDetails) {
 		generateSequence(failure) { it.cause }.mapNotNull { it.message }.joinToString("\n")
 
 	@Test
-	fun `R7 the app refuses to start without ADMIN_USERNAME`() {
-		val failure = assertFails { start("--admin.username=", "--admin.password=$password").close() }
+	fun `R7 the app refuses to start without ORGANIZER_USERNAME`() {
+		val failure = assertFails { start("--organizer.username=", "--organizer.password=$password").close() }
 
-		assertTrue("ADMIN_USERNAME" in failureMessages(failure), failureMessages(failure))
+		assertTrue("ORGANIZER_USERNAME" in failureMessages(failure), failureMessages(failure))
 	}
 
 	@Test
-	fun `R7 the app refuses to start without ADMIN_PASSWORD`() {
-		val failure = assertFails { start("--admin.username=ada.pil", "--admin.password=").close() }
+	fun `R7 the app refuses to start without ORGANIZER_PASSWORD`() {
+		val failure = assertFails { start("--organizer.username=ada.pil", "--organizer.password=").close() }
 
-		assertTrue("ADMIN_PASSWORD" in failureMessages(failure), failureMessages(failure))
+		assertTrue("ORGANIZER_PASSWORD" in failureMessages(failure), failureMessages(failure))
 	}
 
 	@Test
 	fun `R7 the password is never logged`(output: CapturedOutput) {
 		start(
-			"--admin.username=ada.pil",
-			"--admin.password=$password",
+			"--organizer.username=ada.pil",
+			"--organizer.password=$password",
 			"--logging.level.org.springframework.security=TRACE",
 			"--logging.level.no.storjord=TRACE",
 		).use { app ->
