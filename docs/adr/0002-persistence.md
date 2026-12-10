@@ -16,7 +16,7 @@ Competitions, targets, entries and scorecards must survive a restart. The app ru
 
 **UUID ids, assigned by the application.** An entity has its id before it is saved, and ids don't reveal how many rows exist.
 
-**Connection settings from environment variables, with no defaults:** `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` and `SPRING_DATASOURCE_PASSWORD`, which Spring reads without placeholders. Without them the app refuses to start, so a deployment can't fall back to a password published in this repo. For local runs, Spring Boot's Docker Compose support (a `developmentOnly` dependency, left out of the jar) makes `bootRun` start `compose.yaml` (`postgres:18`) and connect to it. Tests skip it and use Testcontainers.
+**Connection settings from environment variables, with no defaults:** `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` and `SPRING_DATASOURCE_PASSWORD`, which Spring reads without placeholders. Without them the app refuses to start, so a deployment can't fall back to a password published in this repo. For local runs, Spring Boot's Docker Compose support (a `developmentOnly` dependency, left out of the jar) makes `bootRun` start `compose.yaml` (`postgres:18`) and connect to it. That local database has no password (`POSTGRES_HOST_AUTH_METHOD: trust`) and listens on localhost only, so the repo holds no database password. A deployed database must require password authentication (#23). Tests skip it and use Testcontainers.
 
 **Tests run against real PostgreSQL** through Testcontainers, locally and in CI, not an in-memory database. They need Docker and fail at once without it, and the Stop hook then asks whether Docker is running.
 
