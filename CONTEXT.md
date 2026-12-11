@@ -10,14 +10,21 @@ Use these names in code, tests, issues and pages. The Norwegian column is for ta
 | **Arrow value** | What one arrow scores, 0 to 10. A miss is 0, shown as M | Pilverdi |
 | **Target** | A numbered place in the hall with up to 4 archers. It has two phones | Skive |
 | **Slot** | One of the two places a phone can hold on a target | |
+| **Position** | An archer's letter on a target, A to D. It sets the order archers shoot and are scored in | |
+| **Target code** | 6 characters printed below a target's QR code. The QR code holds a link with the same code. Either one lets a phone take a slot | |
+| **Host target** | The neighbouring target whose phones also score a target with a single archer | |
 | **Archer** | A person who shoots, with one bow type | Skytter |
+| **Membership number** | The 4-digit Norwegian archery membership number that identifies an archer. It can start with 0. Names can repeat | Skytternummer |
+| **DNS** | Did not start: an archer who was registered but didn't show up | |
+| **DNF** | Did not finish: an archer who withdrew during the round | |
 | **Bow type** | Recurve or compound | Bueklasse |
 | **Scorer** | A person who enters scores on one of the target's phones. Usually also an archer | Markør |
-| **Judge** | The person who settles disputes | Dommer |
-| **Organizer** | The person who sets up and runs the competition | Arrangør |
+| **Judge** | The person who calls disputed arrows in person. Has no device or account | Dommer |
+| **Organizer** | The person who sets up and runs the competition. The only one who logs in | Arrangør |
+| **Allowlist** | The Google accounts allowed to log in | |
 | **Entry** | The 3 arrow values one phone recorded for one archer in one end | |
 | **Mismatch** | Two entries for the same archer and end that differ | |
-| **Dispute** | A mismatch that stops the target until a judge enters the score | |
+| **Dispute** | A mismatch that stops the target until a judge calls the arrows and both phones enter the call | |
 | **Offline confirmed** | An entry the archers checked by comparing screens, because a phone could not reach the server | |
 | **Comparison** | The result of comparing two entries: settled or a dispute | |
 | **Settled** | An end with a score that counts | |

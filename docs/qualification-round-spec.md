@@ -23,7 +23,7 @@ Out: team events, age classes, other bow types, paper scorecards, archer account
 
 - **R5** Each target has a QR code holding a link, with a short code printed below it. Opening the link gives a phone one of the target's two slots. No account is needed.
 - **R6** A third phone is refused. The organizer can remove a phone, which frees its slot.
-- **R7** The organizer and the judges log in.
+- **R7** Only organizers log in, with a Google account on the allowlist. Judges and scorers have no account.
 - **R8 Assumed** A replacement phone gets the removed phone's uploaded entries. Ends that were never uploaded are typed in again. Uploads from a removed phone are refused.
 
 ## Score entry
@@ -38,12 +38,12 @@ Out: team events, age classes, other bow types, paper scorecards, archer account
 | Situation | Result |
 |---|---|
 | **R13** Entries match | The end is settled with that score |
-| **R14** Entries differ, neither is offline confirmed | Dispute. The target stops, the arrows stay in, and a judge enters the score |
+| **R14** Entries differ, neither is offline confirmed | Dispute. The target stops, the arrows stay in, and a judge calls the arrows in person. The scorers type the call on both phones as new entries, and the end is settled when they match |
 | **R15** Entries differ, at least one is offline confirmed | The end is settled with the lower value in each arrow position |
 
-- **R16** When a phone cannot reach the server, the archers compare the two screens. If they match, they confirm on both phones and continue. Both entries become offline confirmed and upload later. If the screens differ, the archers call a judge and type the judge's score on both phones.
-- **R17** The log keeps both entries of every mismatch and the final score. For a dispute it also keeps which judge decided and when.
-- **R18 Assumed** A judge can correct a settled end until the scorecard is signed. The log keeps the old score.
+- **R16** When a phone cannot reach the server, the archers compare the two screens. If they match, they confirm on both phones and continue. Both entries become offline confirmed and upload later. If the screens differ, the archers call a judge and type the judge's call on both phones.
+- **R17** The log keeps every entry of a mismatch, including the entries typed after a judge's call, and the final score. It does not record which judge called.
+- **R18 Assumed** The organizer can correct a settled end until the scorecard is signed, for example when a judge asks. The log keeps the old score.
 
 ### Worked examples
 
@@ -57,7 +57,7 @@ Out: team events, age classes, other bow types, paper scorecards, archer account
 | 10, 9 | any | any | Entry refused: 2 arrows |
 | 11, 9, 8 | any | any | Entry refused: 11 is not a value |
 
-In the second example, the judge enters 10, 9, 8. The end is settled with that score and the target can continue.
+In the second example, the judge calls 10, 9, 8 and the scorers type it on both phones. The two new entries match, so the end is settled with that score and the target can continue.
 
 ## Signing
 
@@ -81,12 +81,18 @@ In the second example, the judge enters 10, 9, 8. The end is settled with that s
 
 ### Shoot-off
 
-- **R26** Archers who still share a place within the cut each shoot one arrow. The higher value takes the better place. If the values are the same, a judge decides which arrow is closer to the center.
+- **R26** Archers who still share a place within the cut each shoot one arrow. The higher value takes the better place. If the values are the same, a judge decides which arrow is closer to the center. Both phones of the target where the shoot-off is shot enter the values, and the judge's call when needed. The result counts when the two phones agree.
 - **R27** The organizer sets the cut for each bow type as a number of places when setting up the competition, such as the places that go on to the finals. Bow types can have different cuts, since they can have different numbers of archers.
 
 ## Setup
 
-- **R25 Assumed** The organizer registers archers by name and bow type, and places up to 4 on each target. A target needs at least 2 people to score, so an archer alone is scored by someone else.
+- **R25** The organizer registers archers by name, bow type and membership number, and places 1 to 4 on each target, one at each position A to D. An archer alone on a target is scored on the phones of a neighbouring target the organizer chooses. That host target then also waits for that archer's end (R10), and the single archer's target has no target code.
+- **R28** A membership number is the 4-digit Norwegian archery membership number, and can start with 0. Names can repeat, but a membership number is registered only once in a competition.
+- **R29** The organizer sets the number of targets, and they are numbered 1 to n. The number can change during setup, but a target with archers can't be removed.
+- **R30** Anyone who can log in (R7) can create a competition and becomes its organizer. There is no judge role in the system.
+- **R33** Only a competition's organizer can read it. To anyone else it answers the same as a competition that doesn't exist.
+- **R31** The organizer can delete an archer registered by mistake until the competition's first entry. After that, archers are never deleted. The organizer marks an archer who doesn't show up as DNS, and one who withdraws during the round as DNF.
+- **R32** A DNF archer no longer holds back their target (R10). DNF archers are listed below the placed archers, ordered by total. DNS archers come last, ordered by name. Neither gets a place number: the place shows DNF or DNS.
 
 ## Technology
 

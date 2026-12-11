@@ -19,7 +19,7 @@ Each issue is one pull request or more, and leaves something that runs.
 2. Write one failing test named after the rule, such as `R15 lower value in each arrow position counts`. Run it and see it go red for the expected reason. Tests under `src/test/kotlin/**/acceptance/` are David's: a hook blocks edits to them. Change one only when he asks and has unlocked them for that turn with `! touch .claude/acceptance-unlocked`. Never create that file yourself, by any tool.
 3. Write the least code that turns it green.
 4. Repeat until the issue's rules are covered, then run `./gradlew check`.
-5. Run `/code-review` on the branch and refactor what it finds, keeping the tests green.
+5. Run `/code-review` and `/security-review` on the branch and fix what they find, keeping the tests green.
 6. Run `./gradlew pitest`. It needs every mutant killed. A surviving mutant means a missing test, or code that no test could tell apart from the mutant: add the test, or rewrite the code so that mutant isn't generated (for example `minOf(a, b)` instead of `if (a <= b) a else b`). Never exclude a mutant or lower the threshold without asking David.
 7. Open a pull request. Aim for under 200 changed lines, tests and generated files not counted. Larger work becomes several pull requests, each one mergeable alone. Go over only when splitting would leave a pull request that makes no sense alone, and say why in the description. In the description, list the rule ids covered and the one place a reviewer should look hardest.
 

@@ -9,6 +9,7 @@ dependencies {
 	implementation(project(":rules"))
 	implementation("org.springframework.boot:spring-boot-starter-data-jpa")
 	implementation("org.springframework.boot:spring-boot-starter-flyway")
+	implementation("org.springframework.boot:spring-boot-starter-security")
 	implementation("org.flywaydb:flyway-database-postgresql")
 	implementation("org.springframework.boot:spring-boot-starter-validation")
 	implementation("org.springframework.boot:spring-boot-starter-webmvc")
@@ -26,6 +27,8 @@ dependencies {
 // bootRun runs in app/, and compose.yaml is at the repo root.
 tasks.bootRun {
 	systemProperty("spring.docker.compose.file", rootProject.file("compose.yaml").path)
+	// Local runs use plain HTTP, where a Secure cookie is never sent back.
+	systemProperty("server.servlet.session.cookie.secure", "false")
 }
 
 // Hibernate subclasses entities for lazy loading, and Kotlin classes are final.
