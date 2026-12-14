@@ -11,8 +11,9 @@ Use these names in code, tests, issues and pages. The Norwegian column is for ta
 | **Target** | A numbered place in the hall with up to 4 archers. It has two phones | Skive |
 | **Slot** | One of the two places a phone can hold on a target | |
 | **Position** | An archer's letter on a target, A to D. It sets the order archers shoot and are scored in | |
+| **Assignment** | The target and position an archer shoots from, written like 3A. Set by the organizer during setup | |
 | **Target code** | 6 characters printed below a target's QR code. The QR code holds a link with the same code. Either one lets a phone take a slot | |
-| **Host target** | The neighbouring target whose phones also score a target with a single archer | |
+| **Host target** | The neighbouring target, numbered one above or below, whose phones also score a target with a single archer | |
 | **Archer** | A person who shoots, with one bow type | Skytter |
 | **Membership number** | The 4-digit Norwegian archery membership number that identifies an archer. It can start with 0. Names can repeat | Skytternummer |
 | **DNS** | Did not start: an archer who was registered but didn't show up | |
@@ -30,14 +31,15 @@ Use these names in code, tests, issues and pages. The Norwegian column is for ta
 | **Settled** | An end with a score that counts | |
 | **Score** | The 3 arrow values that count for a settled end, highest first | |
 | **Scorecard** | All 20 ends for one archer. During the round it holds the ends settled so far | Poengkort |
-| **Place** | One archer's row in a ranking: place, total, 10s and 9s | Plassering |
+| **Rank** | One archer's row in a ranking: rank, total, 10s and 9s | Plassering |
 | **Signed** | A scorecard that is final | |
 | **Ranking** | The ordered list for one bow type | Resultatliste |
-| **Cut** | The number of places in a ranking where a shared place is decided by a shoot-off | |
-| **Shoot-off** | One arrow each that decides a shared place within the cut | Shoot-off |
+| **Cut** | The number of ranks in a ranking where a shared rank is decided by a shoot-off | |
+| **Shoot-off** | One arrow each that decides a shared rank within the cut | Shoot-off |
 
 ## Easily confused
 
 - **Mismatch and dispute:** every dispute is a mismatch. A mismatch on an offline confirmed entry is settled by the lowest value rule, so it is not a dispute.
 - **Entry and score:** a phone makes an entry. An end gets a score once it is settled.
 - **Settled and signed:** an end is settled. A scorecard is signed.
+- **Assignment and rank:** an assignment is where an archer shoots (3A). A rank is where they finish in a ranking.

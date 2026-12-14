@@ -3,6 +3,7 @@ package no.storjord.scoring.competition
 import jakarta.validation.Valid
 import jakarta.validation.constraints.NotBlank
 import jakarta.validation.constraints.NotNull
+import jakarta.validation.constraints.Pattern
 import jakarta.validation.constraints.Size
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.GetMapping
@@ -17,7 +18,8 @@ import java.time.LocalDate
 import java.util.UUID
 
 class NewCompetition(
-	@field:NotBlank @field:Size(max = 100) val name: String?,
+	// No control characters: PostgreSQL refuses a zero byte, and a name is one line.
+	@field:NotBlank @field:Size(max = 100) @field:Pattern(regexp = "\\P{Cntrl}*") val name: String?,
 	@field:NotNull val date: LocalDate?,
 )
 
