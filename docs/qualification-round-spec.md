@@ -68,12 +68,12 @@ In the second example, the judge calls 10, 9, 8 and the scorers type it on both 
 ## Ranking
 
 - **R22** Recurve and compound have separate rankings, ordered by total score.
-- **R23** Ties are broken by most 10s, then most 9s. Archers still tied share the place, listed by name, and the next archer skips the shared places: 1, 1, 3. Within the cut, they share it only until the shoot-off in R26.
+- **R23** Ties are broken by most 10s, then most 9s. Archers still tied share the rank, listed by name, and the next archer skips the shared ranks: 1, 1, 3. Within the cut, they share it only until the shoot-off in R26.
 - **R24** The ranking counts settled ends during the round, and marks each archer as unsigned until their scorecard is signed.
 
 ### Worked example
 
-| Archer | Total | 10s | 9s | Place |
+| Archer | Total | 10s | 9s | Rank |
 |---|---|---|---|---|
 | Archer C | 550 | 23 | 24 | 1 |
 | Archer B | 550 | 22 | 27 | 2 |
@@ -81,18 +81,19 @@ In the second example, the judge calls 10, 9, 8 and the scorers type it on both 
 
 ### Shoot-off
 
-- **R26** Archers who still share a place within the cut each shoot one arrow. The higher value takes the better place. If the values are the same, a judge decides which arrow is closer to the center. Both phones of the target where the shoot-off is shot enter the values, and the judge's call when needed. The result counts when the two phones agree.
-- **R27** The organizer sets the cut for each bow type as a number of places when setting up the competition, such as the places that go on to the finals. Bow types can have different cuts, since they can have different numbers of archers.
+- **R26** Archers who still share a rank within the cut each shoot one arrow. The higher value takes the better rank. If the values are the same, a judge decides which arrow is closer to the center. Both phones of the target where the shoot-off is shot enter the values, and the judge's call when needed. The result counts when the two phones agree.
+- **R27** The organizer sets the cut for each bow type as a number of ranks when setting up the competition, such as the ranks that go on to the finals. Bow types can have different cuts, since they can have different numbers of archers.
 
 ## Setup
 
-- **R25** The organizer registers archers by name, bow type and membership number, and places 1 to 4 on each target, one at each position A to D. An archer alone on a target is scored on the phones of a neighbouring target the organizer chooses. That host target then also waits for that archer's end (R10), and the single archer's target has no target code.
-- **R28** A membership number is the 4-digit Norwegian archery membership number, and can start with 0. Names can repeat, but a membership number is registered only once in a competition.
+- **R25** The organizer registers archers by name, bow type and membership number, and places 1 to 4 on each target, one at each position A to D. An archer alone on a target is scored on the phones of a neighbouring target the organizer chooses, numbered one above or below. That host target then also waits for that archer's end (R10), and the single archer's target has no target code. A target hosts at most one other target, and a hosted target can't host. The host target lasts only while the hosted target has exactly one archer and the host has at least one: any change that breaks this removes it.
+- **R28** A membership number is the 4-digit Norwegian archery membership number, and can start with 0. Names can repeat, but a membership number is registered only once in a competition. Archers are listed by name in Norwegian alphabetical order, ignoring case, so Æ, Ø and Å come after Z, then by membership number. A name is one line, with no control characters.
 - **R29** The organizer sets the number of targets, and they are numbered 1 to n. The number can change during setup, but a target with archers can't be removed.
-- **R30** Anyone who can log in (R7) can create a competition and becomes its organizer. There is no judge role in the system.
+- **R30** Anyone who can log in (R7) can create a competition and becomes its organizer. There is no judge role in the system. A competition name is one line, with no control characters.
 - **R33** Only a competition's organizer can read it. To anyone else it answers the same as a competition that doesn't exist.
+- **R34** All archers on a target have the same bow type. A host target has the same bow type as the archer it hosts.
 - **R31** The organizer can delete an archer registered by mistake until the competition's first entry. After that, archers are never deleted. The organizer marks an archer who doesn't show up as DNS, and one who withdraws during the round as DNF.
-- **R32** A DNF archer no longer holds back their target (R10). DNF archers are listed below the placed archers, ordered by total. DNS archers come last, ordered by name. Neither gets a place number: the place shows DNF or DNS.
+- **R32** A DNF archer no longer holds back their target (R10). DNF archers are listed below the ranked archers, ordered by total. DNS archers come last, ordered by name. Neither gets a rank number: the rank shows DNF or DNS.
 
 ## Technology
 

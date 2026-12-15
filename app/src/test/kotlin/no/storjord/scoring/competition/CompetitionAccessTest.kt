@@ -49,4 +49,13 @@ class CompetitionAccessTest(
 		assertEquals(201, create("x".repeat(100)))
 		assertEquals(400, create("x".repeat(101)))
 	}
+
+	@Test
+	fun `R30 a competition name with a control character is refused`() {
+		fun create(name: String) = api.post("/api/competitions", mapOf("name" to name, "date" to "2027-01-16")).status
+
+		assertEquals(400, create("Vinter\u0000stevnet"))
+		assertEquals(400, create("Vinter\nstevnet"))
+		assertEquals(400, create("Vinter\tstevnet"))
+	}
 }
