@@ -72,6 +72,6 @@ subprojects {
 		failWhenNoMutations = false
 		timestampedReports = false
 		outputFormats = setOf("HTML", "XML")
-		jvmArgs = listOf("-XX:CompileCommand=dontinline,no/storjord/scoring/*.*")
+		jvmArgs = listOf("-XX:CompileCommandFile=" + rootProject.file("pitest-jit.txt").absolutePath)
 	}
 }
