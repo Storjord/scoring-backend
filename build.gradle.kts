@@ -72,5 +72,13 @@ subprojects {
 		failWhenNoMutations = false
 		timestampedReports = false
 		outputFormats = setOf("HTML", "XML")
+		// Pitest swaps each mutant into a running JVM. Java 21 reflection calls through
+		// cached method handles, which can keep running a method's original code, so the
+		// mutant never runs and survives (#34). The old reflection code doesn't do that.
+		// Java 22 and later ignore this flag: see #36 before changing the toolchain.
+		jvmArgs = listOf("-Djdk.reflect.useDirectMethodHandle=false")
+	}
+	check(the<JavaPluginExtension>().toolchain.languageVersion.get() == JavaLanguageVersion.of(21)) {
+		"pitest's jvmArgs only work on Java 21. See #36."
 	}
 }
