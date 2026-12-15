@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.RequestBody
 import org.springframework.web.bind.annotation.RequestMapping
+import org.springframework.web.bind.annotation.ResponseStatus
 import org.springframework.web.bind.annotation.RestController
 import java.security.Principal
 import java.util.UUID
@@ -28,12 +29,22 @@ class NewArcher(
 	@field:NotNull @field:Pattern(regexp = "[0-9]{4}") val membershipNumber: String?,
 )
 
-// Assignments come with targets, in the next pull request, so they are always null for now.
-// A field, not a getter: a getter that always returns null gives pitest a mutant no test can kill.
-class Archer(val id: UUID, val name: String, val bowType: String, val membershipNumber: String) {
-	@JvmField val assignment: Nothing? = null
+class Assignment(val target: Int, val position: String)
 
-	constructor(entity: ArcherEntity) : this(entity.id, entity.name, entity.bowType, entity.membershipNumber)
+class Archer(
+	val id: UUID,
+	val name: String,
+	val bowType: String,
+	val membershipNumber: String,
+	val assignment: Assignment?,
+) {
+	constructor(entity: ArcherEntity) : this(
+		entity.id,
+		entity.name,
+		entity.bowType,
+		entity.membershipNumber,
+		entity.target?.let { Assignment(it, entity.position!!) },
+	)
 }
 
 // Every endpoint answers 404 for a competition that is another organizer's or doesn't exist (R33).
@@ -42,6 +53,7 @@ class Archer(val id: UUID, val name: String, val bowType: String, val membership
 class ArcherController(
 	private val competitions: CompetitionRepository,
 	private val archers: ArcherRepository,
+	private val setup: TargetSetup,
 ) {
 
 	private fun owns(competitionId: UUID, organizer: Principal) =
@@ -72,19 +84,9 @@ class ArcherController(
 		return ResponseEntity.ok(archers.findByCompetitionIdOrderByNameAscMembershipNumberAsc(competitionId).map(::Archer))
 	}
 
-	// Deleting is allowed until the competition's first entry (R31). Entries come in #5.
+	// Deleting goes through the setup, since it can end a host target (R25).
 	@DeleteMapping("/{archerId}")
-	fun delete(
-		@PathVariable competitionId: UUID,
-		@PathVariable archerId: UUID,
-		organizer: Principal,
-	): ResponseEntity<Unit> {
-		if (!owns(competitionId, organizer)) return ResponseEntity.notFound().build()
-		return archers.findByIdAndCompetitionId(archerId, competitionId)
-			.map { archer ->
-				archers.delete(archer)
-				ResponseEntity.noContent().build<Unit>()
-			}
-			.orElse(ResponseEntity.notFound().build())
-	}
+	@ResponseStatus(HttpStatus.NO_CONTENT)
+	fun delete(@PathVariable competitionId: UUID, @PathVariable archerId: UUID, organizer: Principal) =
+		setup.delete(competitionId, organizer.name, archerId)
 }

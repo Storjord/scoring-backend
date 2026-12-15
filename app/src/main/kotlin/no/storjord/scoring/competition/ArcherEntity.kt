@@ -14,4 +14,7 @@ class ArcherEntity(
 	val name: String,
 	val bowType: String,
 	val membershipNumber: String,
+	// The assignment: both set, or both null (R25).
+	var target: Int? = null,
+	var position: String? = null,
 )
