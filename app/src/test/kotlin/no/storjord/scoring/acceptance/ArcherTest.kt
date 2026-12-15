@@ -191,6 +191,18 @@ class ArcherTest(
 	}
 
 	@Test
+	fun `R28 archers are listed word by word, so a space or hyphen comes before any letter`() {
+		register(body = archer("Annabel Fjær", membershipNumber = "8001"))
+		register(body = archer("Anna Pil", membershipNumber = "8002"))
+		register(body = archer("Anna-Lise Bu", membershipNumber = "8003"))
+
+		assertEquals(
+			listOf("Anna Pil" to "8002", "Anna-Lise Bu" to "8003", "Annabel Fjær" to "8001"),
+			listed(),
+		)
+	}
+
+	@Test
 	fun `R28 a competition lists only its own archers`() {
 		val otherArchers = newCompetition() + "/archers"
 		register(body = archer("Kari Pilestrand", membershipNumber = "6001"))

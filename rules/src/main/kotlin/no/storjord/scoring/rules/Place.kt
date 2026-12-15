@@ -1,7 +1,7 @@
 package no.storjord.scoring.rules
 
-import java.text.Collator
-import java.util.Locale
+import com.ibm.icu.text.Collator
+import com.ibm.icu.util.ULocale
 
 /** One archer's row in a ranking. */
 data class Place(val archer: Archer, val total: Int, val tens: Int, val nines: Int, val place: Int)
@@ -11,8 +11,11 @@ private val bestFirst = compareByDescending<Place> { it.total }
 	.thenByDescending { it.tens }
 	.thenByDescending { it.nines }
 
-/** Norwegian alphabetical order, ignoring case, so Æ, Ø and Å come after Z (R28). */
-private val norwegian = Collator.getInstance(Locale.of("nb", "NO")).apply { strength = Collator.SECONDARY }
+/**
+ * Norwegian alphabetical order, ignoring case, so Æ, Ø and Å come after Z (R28).
+ * The same ICU locale as the archer table's collation, so both lists agree.
+ */
+private val norwegian = Collator.getInstance(ULocale("nb-NO-u-ks-level2")).freeze()
 
 /** Archers still tied are listed by name, then membership number, in R28's order (R23). */
 private val byName = compareBy<Place, String>(norwegian) { it.archer.name }.thenBy { it.archer.membershipNumber }

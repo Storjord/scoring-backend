@@ -74,6 +74,16 @@ class RankingTest {
 	}
 
 	@Test
+	fun `R23 tied archers are listed word by word, so a space or hyphen comes before any letter`() {
+		val tied = listOf("Annabel Fjær", "Anna Pil", "Anna-Lise Bu")
+			.map { scorecard(it, RECURVE, 10 to 30, 9 to 30) }
+
+		val names = ranking(RECURVE, tied).map { it.archer.name }
+
+		assertEquals(listOf("Anna Pil", "Anna-Lise Bu", "Annabel Fjær"), names)
+	}
+
+	@Test
 	fun `R23 tied archers with the same name, ignoring case, are listed by membership number`() {
 		val tied = listOf("ada pil" to "0003", "Ada Pil" to "0002", "Ada Pil" to "0001")
 			.map { (name, number) -> scorecard(name, RECURVE, 10 to 30, 9 to 30, membershipNumber = number) }
