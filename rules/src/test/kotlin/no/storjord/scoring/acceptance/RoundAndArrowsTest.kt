@@ -16,7 +16,7 @@ class RoundAndArrowsTest {
 
 	@Test
 	fun `R1 a round of 20 ends has a maximum of 600`() {
-		val scorecard = Scorecard(Archer("Ada Pil", RECURVE), List(20) { perfectEnd })
+		val scorecard = Scorecard(Archer("Ada Pil", RECURVE, "0001"), List(20) { perfectEnd })
 
 		assertEquals(600, scorecard.total)
 	}
@@ -24,7 +24,7 @@ class RoundAndArrowsTest {
 	@Test
 	fun `R1 a scorecard refuses a 21st end`() {
 		assertFailsWith<IllegalArgumentException> {
-			Scorecard(Archer("Ada Pil", RECURVE), List(21) { perfectEnd })
+			Scorecard(Archer("Ada Pil", RECURVE, "0001"), List(21) { perfectEnd })
 		}
 	}
 
@@ -62,8 +62,8 @@ class RoundAndArrowsTest {
 	fun `R4 recurve and compound use the same calculation`() {
 		val ends = listOf(Score(listOf(10, 10, 9)), Score(listOf(9, 8, 0)))
 
-		val recurve = Scorecard(Archer("Ada Pil", RECURVE), ends)
-		val compound = Scorecard(Archer("Bo Streng", COMPOUND), ends)
+		val recurve = Scorecard(Archer("Ada Pil", RECURVE, "0001"), ends)
+		val compound = Scorecard(Archer("Bo Streng", COMPOUND, "0002"), ends)
 
 		assertEquals(46, recurve.total)
 		assertEquals(46, compound.total)
