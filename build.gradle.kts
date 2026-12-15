@@ -72,5 +72,11 @@ subprojects {
 		failWhenNoMutations = false
 		timestampedReports = false
 		outputFormats = setOf("HTML", "XML")
+		// Pitest swaps each mutant into a long-running test JVM. A method the JIT has
+		// already inlined into compiled code, such as a getter Jackson calls, keeps
+		// running the original there, so a mutant can survive only on some runs (#34).
+		// Never inlining our own methods makes every mutant run. A file, because the
+		// plugin splits jvmArgs at commas and spaces.
+		jvmArgs = listOf("-XX:CompileCommandFile=" + rootProject.file("pitest-jit.txt").absolutePath)
 	}
 }
