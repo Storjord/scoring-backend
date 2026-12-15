@@ -73,5 +73,6 @@ subprojects {
 		timestampedReports = false
 		outputFormats = setOf("HTML", "XML")
 		verbose = true
+		jvmArgs = listOf("-Djdk.reflect.useDirectMethodHandle=false")
 	}
 }
