@@ -72,5 +72,6 @@ subprojects {
 		failWhenNoMutations = false
 		timestampedReports = false
 		outputFormats = setOf("HTML", "XML")
+		verbose = true
 	}
 }
