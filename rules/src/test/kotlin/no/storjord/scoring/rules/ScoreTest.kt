@@ -50,7 +50,7 @@ class ScoreTest {
 	@Test
 	fun `R1 a scorecard keeps 20 ends when the caller's list grows`() {
 		val ends = MutableList(20) { Score(listOf(10, 10, 10)) }
-		val scorecard = Scorecard(Archer("Ada Pil", RECURVE), ends)
+		val scorecard = Scorecard(Archer("Ada Pil", RECURVE, "0001"), ends)
 
 		ends += Score(listOf(10, 10, 10))
 

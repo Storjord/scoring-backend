@@ -68,7 +68,7 @@ In the second example, the judge calls 10, 9, 8 and the scorers type it on both 
 ## Ranking
 
 - **R22** Recurve and compound have separate rankings, ordered by total score.
-- **R23** Ties are broken by most 10s, then most 9s. Archers still tied share the rank, listed by name, and the next archer skips the shared ranks: 1, 1, 3. Within the cut, they share it only until the shoot-off in R26.
+- **R23** Ties are broken by most 10s, then most 9s. Archers still tied share the rank, listed by name and then membership number, in R28's order, and the next archer skips the shared ranks: 1, 1, 3. Within the cut, they share it only until the shoot-off in R26.
 - **R24** The ranking counts settled ends during the round, and marks each archer as unsigned until their scorecard is signed.
 
 ### Worked example
@@ -87,7 +87,7 @@ In the second example, the judge calls 10, 9, 8 and the scorers type it on both 
 ## Setup
 
 - **R25** The organizer registers archers by name, bow type and membership number, and places 1 to 4 on each target, one at each position A to D. An archer alone on a target is scored on the phones of a neighbouring target the organizer chooses, numbered one above or below. That host target then also waits for that archer's end (R10), and the single archer's target has no target code. A target hosts at most one other target, and a hosted target can't host. The host target lasts only while the hosted target has exactly one archer and the host has at least one: any change that breaks this removes it. The organizer can replace a host target with another that meets these rules, or remove it.
-- **R28** A membership number is the 4-digit Norwegian archery membership number, and can start with 0. Names can repeat, but a membership number is registered only once in a competition. Archers are listed by name in Norwegian alphabetical order, ignoring case, so Æ, Ø and Å come after Z, then by membership number. A name is one line, with no control characters.
+- **R28** A membership number is the 4-digit Norwegian archery membership number, and can start with 0. Names can repeat, but a membership number is registered only once in a competition. Archers are listed by name in Norwegian alphabetical order, ignoring case, so Æ, Ø and Å come after Z and aa is sorted as å, then by membership number. A name is one line, with no control characters.
 - **R29** The organizer sets the number of targets, and they are numbered 1 to n. The number can change during setup, but a target with archers can't be removed.
 - **R30** Anyone who can log in (R7) can create a competition and becomes its organizer. There is no judge role in the system. A competition name is one line, with no control characters.
 - **R33** Only a competition's organizer can read it. To anyone else it answers the same as a competition that doesn't exist.

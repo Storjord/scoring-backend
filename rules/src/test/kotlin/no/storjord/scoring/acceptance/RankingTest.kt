@@ -63,10 +63,45 @@ class RankingTest {
 		assertEquals(listOf(1, 1, 3), places)
 	}
 
+	@Test
+	fun `R23 tied archers are listed by name in Norwegian order, ignoring case`() {
+		val tied = listOf("Åse", "Øystein", "Zara", "anna", "Æsa", "Bo")
+			.map { scorecard(it, RECURVE, 10 to 30, 9 to 30) }
+
+		val names = ranking(RECURVE, tied).map { it.archer.name }
+
+		assertEquals(listOf("anna", "Bo", "Zara", "Æsa", "Øystein", "Åse"), names)
+	}
+
+	@Test
+	fun `R23 tied archers are listed word by word, so a space or hyphen comes before any letter`() {
+		val tied = listOf("Annabel Fjær", "Anna Pil", "Anna-Lise Bu")
+			.map { scorecard(it, RECURVE, 10 to 30, 9 to 30) }
+
+		val names = ranking(RECURVE, tied).map { it.archer.name }
+
+		assertEquals(listOf("Anna Pil", "Anna-Lise Bu", "Annabel Fjær"), names)
+	}
+
+	@Test
+	fun `R23 tied archers with the same name, ignoring case, are listed by membership number`() {
+		val tied = listOf("ada pil" to "0003", "Ada Pil" to "0002", "Ada Pil" to "0001")
+			.map { (name, number) -> scorecard(name, RECURVE, 10 to 30, 9 to 30, membershipNumber = number) }
+
+		val numbers = ranking(RECURVE, tied).map { it.archer.membershipNumber }
+
+		assertEquals(listOf("0001", "0002", "0003"), numbers)
+	}
+
 	/** A full round of 60 arrows from counts such as `10 to 22` (twenty-two 10s), shot high to low. */
-	private fun scorecard(name: String, bowType: BowType, vararg counts: Pair<Int, Int>): Scorecard {
+	private fun scorecard(
+		name: String,
+		bowType: BowType,
+		vararg counts: Pair<Int, Int>,
+		membershipNumber: String = "0001",
+	): Scorecard {
 		val arrows = counts.flatMap { (value, count) -> List(count) { value } }.sortedDescending()
 		require(arrows.size == 60) { "A round is 60 arrows, got ${arrows.size}" }
-		return Scorecard(Archer(name, bowType), arrows.chunked(3).map(::Score))
+		return Scorecard(Archer(name, bowType, membershipNumber), arrows.chunked(3).map(::Score))
 	}
 }

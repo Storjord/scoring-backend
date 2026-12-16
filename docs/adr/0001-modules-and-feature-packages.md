@@ -8,7 +8,7 @@ The scoring rules must stay plain Kotlin: no Spring, database or clock. With one
 
 ## Decision
 
-**Two sibling modules.** `rules/` holds the scoring rules and their tests, and depends only on the Kotlin standard library. `app/` is the Spring Boot application and depends on `rules`. The compiler now refuses a Spring import in `rules`. Shared build settings (Java version, detekt, Kover at 80% lines, pitest at 100%) live in the root `build.gradle.kts` and apply to both modules.
+**Two sibling modules.** `rules/` holds the scoring rules and their tests, and depends only on the Kotlin standard library and ICU4J. ICU4J was added in #32 so that names sort with the same rules as PostgreSQL. `app/` is the Spring Boot application and depends on `rules`. The compiler now refuses a Spring import in `rules`. Shared build settings (Java version, detekt, Kover at 80% lines, pitest at 100%) live in the root `build.gradle.kts` and apply to both modules.
 
 **Feature packages in `app/`.** Code is grouped by feature, such as `competition`, `target` and `scoring`, under `no.storjord.scoring`. Each feature holds its own layers: the REST endpoint, the service and the repository with its entities. The service converts between entities and `rules` values, so entities stay inside their feature and never reach `rules`.
 

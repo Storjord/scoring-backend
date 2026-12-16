@@ -169,6 +169,40 @@ class ArcherTest(
 	}
 
 	@Test
+	fun `R28 archers are listed in Norwegian order, ignoring case, then membership number`() {
+		register(body = archer("Åse Fjærsen", membershipNumber = "7006"))
+		register(body = archer("anna Pil", membershipNumber = "7002"))
+		register(body = archer("Øystein Pil", membershipNumber = "7005"))
+		register(body = archer("Anna Pil", membershipNumber = "7001"))
+		register(body = archer("Æsa Pil", membershipNumber = "7004"))
+		register(body = archer("Zara Pil", membershipNumber = "7003"))
+
+		assertEquals(
+			listOf(
+				"Anna Pil" to "7001",
+				"anna Pil" to "7002",
+				"Zara Pil" to "7003",
+				"Æsa Pil" to "7004",
+				"Øystein Pil" to "7005",
+				"Åse Fjærsen" to "7006",
+			),
+			listed(),
+		)
+	}
+
+	@Test
+	fun `R28 archers are listed word by word, so a space or hyphen comes before any letter`() {
+		register(body = archer("Annabel Fjær", membershipNumber = "8001"))
+		register(body = archer("Anna Pil", membershipNumber = "8002"))
+		register(body = archer("Anna-Lise Bu", membershipNumber = "8003"))
+
+		assertEquals(
+			listOf("Anna Pil" to "8002", "Anna-Lise Bu" to "8003", "Annabel Fjær" to "8001"),
+			listed(),
+		)
+	}
+
+	@Test
 	fun `R28 a competition lists only its own archers`() {
 		val otherArchers = newCompetition() + "/archers"
 		register(body = archer("Kari Pilestrand", membershipNumber = "6001"))
