@@ -29,6 +29,8 @@ tasks.bootRun {
 	systemProperty("spring.docker.compose.file", rootProject.file("compose.yaml").path)
 	// Local runs use plain HTTP, where a Secure cookie is never sent back.
 	systemProperty("server.servlet.session.cookie.secure", "false")
+	// Target links point to a frontend dev server on this machine (R5).
+	systemProperty("frontend.url", "http://localhost:5173")
 }
 
 // Hibernate subclasses entities for lazy loading, and Kotlin classes are final.

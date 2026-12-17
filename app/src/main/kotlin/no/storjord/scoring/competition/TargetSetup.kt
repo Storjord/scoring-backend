@@ -7,11 +7,9 @@ import org.springframework.web.server.ResponseStatusException
 import java.util.UUID
 import kotlin.math.abs
 
-private fun notFound() = ResponseStatusException(HttpStatus.NOT_FOUND)
+fun notFound() = ResponseStatusException(HttpStatus.NOT_FOUND)
 
-private fun conflict() = ResponseStatusException(HttpStatus.CONFLICT)
-
-class Target(val number: Int, val archers: List<Archer>, val hostTarget: Int?)
+fun conflict() = ResponseStatusException(HttpStatus.CONFLICT)
 
 // Targets, assignments and host targets (R25, R29, R34). Every change first locks the
 // competition, so two changes to one setup can't both pass the checks. Each method
@@ -41,16 +39,7 @@ class TargetSetup(
 		val assigned = assigned(competitionId)
 		targets.findByCompetitionIdOrderByNumber(competitionId)
 			.filter { it.hostTarget != null && (assigned[it.number]?.size != 1 || assigned[it.hostTarget] == null) }
-			.forEach { it.hostTarget = null }
-	}
-
-	@Transactional(readOnly = true)
-	fun targets(competitionId: UUID, organizer: String): List<Target> {
-		if (competitions.findByIdAndOrganizer(competitionId, organizer).isEmpty) throw notFound()
-		val assigned = assigned(competitionId)
-		return targets.findByCompetitionIdOrderByNumber(competitionId).map { target ->
-			Target(target.number, assigned[target.number].orEmpty().map(::Archer), target.hostTarget)
-		}
+			.forEach { it.hostedBy(null) }
 	}
 
 	// Targets are numbered 1 to n, and one with archers can't be removed (R29).
@@ -108,13 +97,13 @@ class TargetSetup(
 			all.filter { it.hostTarget == number || (it.hostTarget == host && it.number != number) }.isEmpty() &&
 			hostArchers.filter { it.bowType != single.bowType }.isEmpty()
 		if (!allowed) throw conflict()
-		hosted.hostTarget = host
+		hosted.hostedBy(host)
 	}
 
 	fun unhost(competitionId: UUID, organizer: String, number: Int) {
 		lock(competitionId, organizer)
 		val hosted = targets.findByCompetitionIdOrderByNumber(competitionId).getOrNull(number - 1) ?: throw notFound()
 		if (hosted.hostTarget == null) throw notFound()
-		hosted.hostTarget = null
+		hosted.hostedBy(null)
 	}
 }

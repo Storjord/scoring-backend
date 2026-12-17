@@ -21,7 +21,7 @@ Out: team events, age classes, other bow types, paper scorecards, archer account
 
 ## Access
 
-- **R5** Each target has a QR code holding a link, with a short code printed below it. Opening the link gives a phone one of the target's two slots. No account is needed.
+- **R5** Each target has a QR code holding a link, with a short code printed below it. Opening the link gives a phone one of the target's two slots. No account is needed. The target code is 6 characters from `23456789ABCDEFGHJKMNPQRSTUVWXYZ`, random, and unique among targets of competitions that aren't finished. The organizer can make a new code for a target, which stops the old one working. A target that becomes hosted loses its code (R25), and gets a new one when it stops being hosted.
 - **R6** A third phone is refused. The organizer can remove a phone, which frees its slot.
 - **R7** Only organizers log in, with a Google account on the allowlist. Judges and scorers have no account.
 - **R8 Assumed** A replacement phone gets the removed phone's uploaded entries. Ends that were never uploaded are typed in again. Uploads from a removed phone are refused.

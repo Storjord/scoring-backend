@@ -9,6 +9,7 @@ import org.springframework.http.HttpStatus
 import org.springframework.web.bind.annotation.DeleteMapping
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PathVariable
+import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.PutMapping
 import org.springframework.web.bind.annotation.RequestBody
 import org.springframework.web.bind.annotation.RequestMapping
@@ -32,10 +33,10 @@ class NewHostTarget(@field:NotNull @field:Min(1) val target: Int?)
 
 @RestController
 @RequestMapping("/api/competitions/{competitionId}")
-class TargetController(private val setup: TargetSetup) {
+class TargetController(private val setup: TargetSetup, private val codes: TargetCodes) {
 
 	@GetMapping("/targets")
-	fun list(@PathVariable competitionId: UUID, organizer: Principal) = setup.targets(competitionId, organizer.name)
+	fun list(@PathVariable competitionId: UUID, organizer: Principal) = codes.targets(competitionId, organizer.name)
 
 	@PutMapping("/targets")
 	@ResponseStatus(HttpStatus.NO_CONTENT)
@@ -63,6 +64,10 @@ class TargetController(private val setup: TargetSetup) {
 		@Valid @RequestBody body: NewHostTarget,
 		organizer: Principal,
 	) = setup.host(competitionId, organizer.name, number, body.target!!)
+
+	@PostMapping("/targets/{number}/target-code")
+	fun newTargetCode(@PathVariable competitionId: UUID, @PathVariable number: Int, organizer: Principal) =
+		codes.replace(competitionId, organizer.name, number)
 
 	@DeleteMapping("/targets/{number}/host-target")
 	@ResponseStatus(HttpStatus.NO_CONTENT)
