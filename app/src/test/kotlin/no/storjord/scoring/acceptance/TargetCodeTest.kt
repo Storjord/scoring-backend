@@ -52,7 +52,11 @@ class TargetCodeTest(
 
 	/** Registers an archer and assigns them to position A of a target. */
 	private fun archerOn(target: Int, membershipNumber: String): String {
-		val body = mapOf("name" to "Skytter $membershipNumber", "bowType" to "recurve", "membershipNumber" to membershipNumber)
+		val body = mapOf(
+			"name" to "Skytter $membershipNumber",
+			"bowType" to "recurve",
+			"membershipNumber" to membershipNumber,
+		)
 		val id = api.post(archers, body).json()["id"].asString()
 		assertEquals(200, api.send("PUT", "$archers/$id/assignment", mapOf("target" to target, "position" to "A")).status)
 		return id
@@ -70,7 +74,8 @@ class TargetCodeTest(
 	}
 
 	/** Each target's code, or null for a hosted target. */
-	private fun codes(path: String = targets) = list(path).map { it["targetCode"].let { code -> if (code.isNull) null else code.asString() } }
+	private fun codes(path: String = targets) =
+		list(path).map { target -> target["targetCode"].let { if (it.isNull) null else it.asString() } }
 
 	@Test
 	fun `R5 each target has a target code and a link that holds it`() {
