@@ -58,6 +58,7 @@ class TargetAccessTest(
 		val single = archer(archers, "1002", 2)
 		val alone = archer(archers, "1003", 3)
 		assertEquals(204, api.send("PUT", "$targets/3/host-target", mapOf("target" to 2)).status)
+		val codes = api.get(targets).json().values().map { it["targetCode"].toString() }
 		val competition = competitions.findById(UUID.fromString(created.json()["id"].asString())).orElseThrow()
 		handOver(competition, "other-organizer")
 
@@ -69,10 +70,12 @@ class TargetAccessTest(
 			api.send("DELETE", "$archers/$single"),
 			api.send("PUT", "$targets/2/host-target", mapOf("target" to 1)),
 			api.send("DELETE", "$targets/3/host-target"),
+			api.post("$targets/1/target-code"),
 		).map { it.status }
 
 		assertEquals(List(statuses.size) { 404 }, statuses)
 		handOver(competition, username)
+		assertEquals(codes, api.get(targets).json().values().map { it["targetCode"].toString() })
 		val layout = api.get(targets).json().values().map { target ->
 			target["archers"].values().map { it["assignment"]["position"].asString() } to target["hostTarget"].isNull
 		}
