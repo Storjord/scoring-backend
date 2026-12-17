@@ -53,6 +53,15 @@ class StartupTest(@Autowired private val database: JdbcConnectionDetails) {
 	}
 
 	@Test
+	fun `R5 the app refuses to start without FRONTEND_URL`() {
+		val failure = assertFails {
+			start("--organizer.username=ada.pil", "--organizer.password=$password", "--frontend.url=").close()
+		}
+
+		assertTrue("FRONTEND_URL" in failureMessages(failure), failureMessages(failure))
+	}
+
+	@Test
 	fun `R7 the password is never logged`(output: CapturedOutput) {
 		start(
 			"--organizer.username=ada.pil",
