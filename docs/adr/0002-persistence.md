@@ -10,7 +10,7 @@ Competitions, targets, entries and scorecards must survive a restart. The app ru
 
 **PostgreSQL, through Spring Data JPA.** Repositories are Spring Data interfaces inside each feature package (ADR 0001). Entities take the `Entity` suffix and stay inside their feature.
 
-**Flyway owns the schema.** Each change is a new `V<n>__<description>.sql` file in `app/src/main/resources/db/migration/`. Tables and columns are singular snake case, such as `competition`. Hibernate never changes the schema: `ddl-auto=validate` stops the app when an entity doesn't match it.
+**Flyway owns the schema.** Until the first deployment (#23), the whole schema is one file, `V1__schema.sql` in `app/src/main/resources/db/migration/`, edited in place: no database worth keeping exists yet, and one file is easier to read than a history. From the first deployment, that file is never edited again, and each change is a new `V<n>__<description>.sql` file. Squashed on 2026-12-18 (#27). Tables and columns are singular snake case, such as `competition`. Hibernate never changes the schema: `ddl-auto=validate` stops the app when an entity doesn't match it.
 
 **`open-in-view=false`.** A request can't load data lazily after the service returns. The service loads what it needs and returns `rules` values or response data.
 

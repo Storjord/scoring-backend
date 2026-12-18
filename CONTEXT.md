@@ -21,8 +21,9 @@ Use these names in code, tests, issues and pages. The Norwegian column is for ta
 | **Bow type** | Recurve or compound | Bueklasse |
 | **Scorer** | A person who enters scores on one of the target's phones. Usually also an archer | Markør |
 | **Judge** | The person who calls disputed arrows in person. Has no device or account | Dommer |
-| **Organizer** | The person who sets up and runs the competition. The only one who logs in | Arrangør |
-| **Allowlist** | The Google accounts allowed to log in | |
+| **Account** | A person who can log in: a Google account whose verified email is on the allowlist. Known by Google's id for it, not by email or name | Konto |
+| **Organizer** | The account that created a competition, and sets it up and runs it. An account becomes an organizer only by creating a competition | Arrangør |
+| **Allowlist** | The emails of the Google accounts allowed to log in | |
 | **Entry** | The 3 arrow values one phone recorded for one archer in one end | |
 | **Mismatch** | Two entries for the same archer and end that differ | |
 | **Dispute** | A mismatch that stops the target until a judge calls the arrows and both phones enter the call | |
@@ -42,4 +43,5 @@ Use these names in code, tests, issues and pages. The Norwegian column is for ta
 - **Mismatch and dispute:** every dispute is a mismatch. A mismatch on an offline confirmed entry is settled by the lowest value rule, so it is not a dispute.
 - **Entry and score:** a phone makes an entry. An end gets a score once it is settled.
 - **Settled and signed:** an end is settled. A scorecard is signed.
+- **Account and organizer:** an account can log in. It is an organizer only of the competitions it created.
 - **Assignment and rank:** an assignment is where an archer shoots (3A). A rank is where they finish in a ranking.
