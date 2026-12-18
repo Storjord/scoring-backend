@@ -1,10 +1,12 @@
 package no.storjord.scoring.acceptance
 
+import no.storjord.scoring.MockLoginServer
 import no.storjord.scoring.PostgresContainer
 import no.storjord.scoring.ScoringBackendApplication
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.extension.ExtendWith
 import org.springframework.beans.factory.annotation.Autowired
+import org.springframework.beans.factory.annotation.Value
 import org.springframework.boot.builder.SpringApplicationBuilder
 import org.springframework.boot.jdbc.autoconfigure.JdbcConnectionDetails
 import org.springframework.boot.test.context.SpringBootTest
@@ -18,19 +20,24 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 // Starts the whole app the way a deployment does, with settings given on the
-// command line, against the test database.
+// command line, against the test database and the mock Google. The test
+// settings give the rest, the mock-login profile included.
 @SpringBootTest
-@Import(PostgresContainer::class)
+@Import(PostgresContainer::class, MockLoginServer::class)
 @ExtendWith(OutputCaptureExtension::class)
-class StartupTest(@Autowired private val database: JdbcConnectionDetails) {
+class StartupTest(
+	@Autowired private val database: JdbcConnectionDetails,
+	@Value("\${spring.security.oauth2.client.provider.google.issuer-uri}") private val mockIssuer: String,
+) {
 
-	private val password = "Blink-Kogger-Fjaer-73"
+	private val secret = "Blink-Kogger-Fjaer-73"
 
 	private fun start(vararg settings: String): ConfigurableApplicationContext =
 		SpringApplicationBuilder(ScoringBackendApplication::class.java).run(
 			"--spring.datasource.url=${database.jdbcUrl}",
 			"--spring.datasource.username=${database.username}",
 			"--spring.datasource.password=${database.password}",
+			"--spring.security.oauth2.client.provider.google.issuer-uri=$mockIssuer",
 			"--server.port=0",
 			*settings,
 		)
@@ -38,43 +45,58 @@ class StartupTest(@Autowired private val database: JdbcConnectionDetails) {
 	private fun failureMessages(failure: Throwable) =
 		generateSequence(failure) { it.cause }.mapNotNull { it.message }.joinToString("\n")
 
-	@Test
-	fun `R7 the app refuses to start without ORGANIZER_USERNAME`() {
-		val failure = assertFails { start("--organizer.username=", "--organizer.password=$password").close() }
+	private fun assertRefusesToStart(setting: String, vararg settings: String) {
+		val failure = assertFails { start(*settings).close() }
 
-		assertTrue("ORGANIZER_USERNAME" in failureMessages(failure), failureMessages(failure))
+		assertTrue(setting in failureMessages(failure), failureMessages(failure))
 	}
 
 	@Test
-	fun `R7 the app refuses to start without ORGANIZER_PASSWORD`() {
-		val failure = assertFails { start("--organizer.username=ada.pil", "--organizer.password=").close() }
+	fun `R7 the app refuses to start without GOOGLE_CLIENT_ID`() {
+		assertRefusesToStart("GOOGLE_CLIENT_ID", "--google.client-id=")
+	}
 
-		assertTrue("ORGANIZER_PASSWORD" in failureMessages(failure), failureMessages(failure))
+	@Test
+	fun `R7 the app refuses to start without GOOGLE_CLIENT_SECRET`() {
+		assertRefusesToStart("GOOGLE_CLIENT_SECRET", "--google.client-secret= ")
+	}
+
+	@Test
+	fun `R7 the app refuses to start without ORGANIZER_EMAILS`() {
+		assertRefusesToStart("ORGANIZER_EMAILS", "--organizer.emails=")
+	}
+
+	@Test
+	fun `R7 the app refuses to start with an empty allowlist`() {
+		assertRefusesToStart("ORGANIZER_EMAILS", "--organizer.emails= , ,")
+	}
+
+	@Test
+	fun `R7 the app refuses to start with a login other than Google's unless the mock-login profile is on`() {
+		assertRefusesToStart("https://accounts.google.com", "--spring.profiles.active=default")
 	}
 
 	@Test
 	fun `R5 the app refuses to start without FRONTEND_URL`() {
-		val failure = assertFails {
-			start("--organizer.username=ada.pil", "--organizer.password=$password", "--frontend.url=").close()
-		}
-
-		assertTrue("FRONTEND_URL" in failureMessages(failure), failureMessages(failure))
+		assertRefusesToStart("FRONTEND_URL", "--frontend.url=")
 	}
 
 	@Test
-	fun `R7 the password is never logged`(output: CapturedOutput) {
+	fun `R7 the client secret is never logged`(output: CapturedOutput) {
 		start(
-			"--organizer.username=ada.pil",
-			"--organizer.password=$password",
+			"--google.client-secret=$secret",
 			"--logging.level.org.springframework.security=TRACE",
+			"--logging.level.org.springframework.web=TRACE",
 			"--logging.level.no.storjord=TRACE",
 		).use { app ->
 			val port = app.environment.getProperty("local.server.port")!!.toInt()
+			val api = Api(port)
 
-			assertEquals(204, Api(port).login("ada.pil", password).status)
-			assertEquals(401, Api(port).login("ada.pil", "$password-wrong").status)
+			api.login("ada@skive.example")
+
+			assertEquals(200, api.get("/api/me").status)
 		}
 
-		assertFalse(password in output.all)
+		assertFalse(secret in output.all)
 	}
 }

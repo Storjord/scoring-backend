@@ -1,11 +1,11 @@
 package no.storjord.scoring.competition
 
+import no.storjord.scoring.MockLoginServer
 import no.storjord.scoring.PostgresContainer
 import no.storjord.scoring.acceptance.Api
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.springframework.beans.factory.annotation.Autowired
-import org.springframework.beans.factory.annotation.Value
 import org.springframework.boot.test.context.SpringBootTest
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT
 import org.springframework.boot.test.web.server.LocalServerPort
@@ -15,11 +15,9 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-@Import(PostgresContainer::class)
+@Import(PostgresContainer::class, MockLoginServer::class)
 class TargetAccessTest(
 	@LocalServerPort private val port: Int,
-	@Value("\${organizer.username}") private val username: String,
-	@Value("\${organizer.password}") private val password: String,
 	@Autowired private val competitions: CompetitionRepository,
 ) {
 
@@ -28,7 +26,8 @@ class TargetAccessTest(
 	@BeforeEach
 	fun logIn() {
 		api = Api(port)
-		assertEquals(204, api.login(username, password).status)
+		api.login("ada@skive.example")
+		assertEquals(200, api.get("/api/me").status)
 	}
 
 	private fun handOver(competition: CompetitionEntity, organizer: String) =
@@ -74,7 +73,7 @@ class TargetAccessTest(
 		).map { it.status }
 
 		assertEquals(List(statuses.size) { 404 }, statuses)
-		handOver(competition, username)
+		handOver(competition, "sub-ada@skive.example")
 		assertEquals(codes, api.get(targets).json().values().map { it["targetCode"].toString() })
 		val layout = api.get(targets).json().values().map { target ->
 			target["archers"].values().map { it["assignment"]["position"].asString() } to target["hostTarget"].isNull

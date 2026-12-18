@@ -1,11 +1,11 @@
 package no.storjord.scoring.competition
 
+import no.storjord.scoring.MockLoginServer
 import no.storjord.scoring.PostgresContainer
 import no.storjord.scoring.acceptance.Api
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.springframework.beans.factory.annotation.Autowired
-import org.springframework.beans.factory.annotation.Value
 import org.springframework.boot.test.context.SpringBootTest
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT
 import org.springframework.boot.test.web.server.LocalServerPort
@@ -15,11 +15,9 @@ import java.util.UUID
 import kotlin.test.assertEquals
 
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-@Import(PostgresContainer::class)
+@Import(PostgresContainer::class, MockLoginServer::class)
 class CompetitionAccessTest(
 	@LocalServerPort private val port: Int,
-	@Value("\${organizer.username}") private val username: String,
-	@Value("\${organizer.password}") private val password: String,
 	@Autowired private val competitions: CompetitionRepository,
 ) {
 
@@ -28,7 +26,8 @@ class CompetitionAccessTest(
 	@BeforeEach
 	fun logIn() {
 		api = Api(port)
-		assertEquals(204, api.login(username, password).status)
+		api.login("ada@skive.example")
+		assertEquals(200, api.get("/api/me").status)
 	}
 
 	@Test
