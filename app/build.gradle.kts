@@ -10,6 +10,7 @@ dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-data-jpa")
 	implementation("org.springframework.boot:spring-boot-starter-flyway")
 	implementation("org.springframework.boot:spring-boot-starter-security")
+	implementation("org.springframework.boot:spring-boot-starter-security-oauth2-client")
 	implementation("org.flywaydb:flyway-database-postgresql")
 	implementation("org.springframework.boot:spring-boot-starter-validation")
 	implementation("org.springframework.boot:spring-boot-starter-webmvc")
@@ -31,6 +32,16 @@ tasks.bootRun {
 	systemProperty("server.servlet.session.cookie.secure", "false")
 	// Target links point to a frontend dev server on this machine (R5).
 	systemProperty("frontend.url", "http://localhost:5173")
+	// Login goes to the mock Google in compose.yaml, with invented settings (R7).
+	// An environment variable of the same name wins over each.
+	systemProperty("spring.profiles.active", "mock-login")
+	systemProperty("spring.security.oauth2.client.provider.google.issuer-uri", "http://localhost:8090/google")
+	systemProperty("google.client-id", System.getenv("GOOGLE_CLIENT_ID") ?: "local")
+	systemProperty("google.client-secret", System.getenv("GOOGLE_CLIENT_SECRET") ?: "local")
+	systemProperty(
+		"organizer.emails",
+		System.getenv("ORGANIZER_EMAILS") ?: "arrangor@skive.example,ny@skive.example",
+	)
 }
 
 // Hibernate subclasses entities for lazy loading, and Kotlin classes are final.
