@@ -3,6 +3,7 @@ package no.storjord.scoring.acceptance
 import tools.jackson.databind.JsonNode
 import tools.jackson.databind.json.JsonMapper
 import java.net.URI
+import java.net.URLEncoder
 import java.net.http.HttpClient
 import java.net.http.HttpRequest
 import java.net.http.HttpRequest.BodyPublishers
@@ -11,6 +12,8 @@ import java.net.http.HttpResponse.BodyHandlers
 import java.util.UUID
 
 private val json = JsonMapper.builder().build()
+
+private fun encode(value: String) = URLEncoder.encode(value, Charsets.UTF_8)
 
 /**
  * One browser talking to the API over real HTTP. It keeps cookies by hand, so a
@@ -23,20 +26,52 @@ class Api(port: Int) {
 	private val base = URI.create("http://localhost:$port")
 	private val http = HttpClient.newHttpClient()
 
-	/** The session cookie as `name=value`, or null before login. */
+	/** The session cookie as `name=value`, or null before the app sets one. */
 	var sessionCookie: String? = null
-	private var csrfToken: String? = null
 
+	/** The XSRF-TOKEN cookie's value, or null before the app sets one. */
+	var csrfToken: String? = null
+		private set
+
+	/** A path on the app, or a whole URL on it, as in a redirect. */
 	fun get(path: String) = send("GET", path)
 
 	fun post(path: String, body: Any? = null, csrfHeader: Boolean = true) =
 		send("POST", path, body, csrfHeader)
 
-	fun login(username: String, password: String, csrfHeader: Boolean = true): Response {
-		val response = post("/api/login", mapOf("username" to username, "password" to password), csrfHeader)
-		response.sessionCookie()?.let { sessionCookie = it }
-		return response
+	/**
+	 * Logs in the way a browser does, with the mock Google in place of the real one:
+	 * starts at /oauth2/authorization/google, signs in on the mock's form with these
+	 * claims, and follows the mock's redirect back to the app. Returns the app's
+	 * answer to that, a redirect to the frontend. A null name sends no name claim.
+	 * The mock uses `sub` as Google's id for the account.
+	 */
+	fun login(
+		email: String,
+		name: String? = email.substringBefore('@'),
+		emailVerified: Boolean = true,
+		sub: String = "sub-" + email.lowercase(),
+	): Response {
+		val atMock = URI.create(checkNotNull(startLogin().location) { "No redirect to the mock Google" })
+		val claims = buildMap {
+			put("email", email)
+			put("email_verified", emailVerified)
+			name?.let { put("name", it) }
+		}
+		val form = "username=${encode(sub)}&claims=${encode(json.writeValueAsString(claims))}"
+		val signedIn = http.send(
+			HttpRequest.newBuilder(atMock)
+				.header("Content-Type", "application/x-www-form-urlencoded")
+				.POST(BodyPublishers.ofString(form))
+				.build(),
+			BodyHandlers.discarding(),
+		)
+		val callback = signedIn.headers().firstValue("Location").orElseThrow { AssertionError("The mock didn't sign in") }
+		return get(callback)
 	}
+
+	/** The first step of [login]: the app keeps the login request and redirects to Google. */
+	fun startLogin(): Response = get("/oauth2/authorization/google")
 
 	fun logout() = post("/api/logout")
 
@@ -54,6 +89,8 @@ class Api(port: Int) {
 		if (method != "GET" && csrfHeader) request.header("X-XSRF-TOKEN", csrfToken)
 
 		val response = Response(http.send(request.build(), BodyHandlers.ofString()))
+		// A browser keeps any session cookie it is given.
+		response.sessionCookie()?.let { sessionCookie = it }
 		// The token can change, for example at login. An empty value clears it.
 		response.cookieValue("XSRF-TOKEN")?.let { csrfToken = it.ifEmpty { null } }
 		return response

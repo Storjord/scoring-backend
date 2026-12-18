@@ -23,7 +23,7 @@ Out: team events, age classes, other bow types, paper scorecards, archer account
 
 - **R5** Each target has a QR code holding a link, with a short code printed below it. Opening the link gives a phone one of the target's two slots. No account is needed. The target code is 6 characters from `23456789ABCDEFGHJKMNPQRSTUVWXYZ`, random, and unique among targets of competitions that aren't finished. The organizer can make a new code for a target, which stops the old one working. A target that becomes hosted loses its code (R25), and gets a new one when it stops being hosted.
 - **R6** A third phone is refused. The organizer can remove a phone, which frees its slot.
-- **R7** Only organizers log in, with a Google account on the allowlist. Judges and scorers have no account.
+- **R7** Only accounts log in: Google accounts whose verified email is on the allowlist. Judges and scorers have no account. Removing an email from the allowlist refuses that account's next login.
 - **R8 Assumed** A replacement phone gets the removed phone's uploaded entries. Ends that were never uploaded are typed in again. Uploads from a removed phone are refused.
 
 ## Score entry
@@ -89,7 +89,7 @@ In the second example, the judge calls 10, 9, 8 and the scorers type it on both 
 - **R25** The organizer registers archers by name, bow type and membership number, and places 1 to 4 on each target, one at each position A to D. An archer alone on a target is scored on the phones of a neighbouring target the organizer chooses, numbered one above or below. That host target then also waits for that archer's end (R10), and the single archer's target has no target code. A target hosts at most one other target, and a hosted target can't host. The host target lasts only while the hosted target has exactly one archer and the host has at least one: any change that breaks this removes it. The organizer can replace a host target with another that meets these rules, or remove it.
 - **R28** A membership number is the 4-digit Norwegian archery membership number, and can start with 0. Names can repeat, but a membership number is registered only once in a competition. Archers are listed by name in Norwegian alphabetical order, ignoring case, so Æ, Ø and Å come after Z and aa is sorted as å, then by membership number. A name is one line, with no control characters.
 - **R29** The organizer sets the number of targets, and they are numbered 1 to n. The number can change during setup, but a target with archers can't be removed.
-- **R30** Anyone who can log in (R7) can create a competition and becomes its organizer. There is no judge role in the system. A competition name is one line, with no control characters.
+- **R30** Any account can create a competition and becomes its organizer. There is no judge role in the system. A competition name is one line, with no control characters.
 - **R33** Only a competition's organizer can read it. To anyone else it answers the same as a competition that doesn't exist.
 - **R34** All archers on a target have the same bow type. A host target has the same bow type as the archer it hosts. An assignment that would break this is refused: it never removes a host target.
 - **R31** The organizer can delete an archer registered by mistake until the competition's first entry. After that, archers are never deleted. The organizer marks an archer who doesn't show up as DNS, and one who withdraws during the round as DNF.

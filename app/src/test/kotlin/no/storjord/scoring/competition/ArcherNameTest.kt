@@ -1,10 +1,10 @@
 package no.storjord.scoring.competition
 
+import no.storjord.scoring.MockLoginServer
 import no.storjord.scoring.PostgresContainer
 import no.storjord.scoring.acceptance.Api
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
-import org.springframework.beans.factory.annotation.Value
 import org.springframework.boot.test.context.SpringBootTest
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT
 import org.springframework.boot.test.web.server.LocalServerPort
@@ -13,11 +13,9 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-@Import(PostgresContainer::class)
+@Import(PostgresContainer::class, MockLoginServer::class)
 class ArcherNameTest(
 	@LocalServerPort private val port: Int,
-	@Value("\${organizer.username}") private val username: String,
-	@Value("\${organizer.password}") private val password: String,
 ) {
 
 	private lateinit var api: Api
@@ -26,7 +24,8 @@ class ArcherNameTest(
 	@BeforeEach
 	fun logInAndCreateCompetition() {
 		api = Api(port)
-		assertEquals(204, api.login(username, password).status)
+		api.login("ada@skive.example")
+		assertEquals(200, api.get("/api/me").status)
 		val created = api.post("/api/competitions", mapOf("name" to "Vinterstevnet", "date" to "2027-01-16"))
 		archers = assertNotNull(created.location) + "/archers"
 	}

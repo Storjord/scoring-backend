@@ -1,6 +1,6 @@
 package no.storjord.scoring.competition
 
-import org.springframework.beans.factory.annotation.Value
+import no.storjord.scoring.FrontendUrl
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
 import java.util.UUID
@@ -21,12 +21,8 @@ class TargetCodes(
 	private val competitions: CompetitionRepository,
 	private val targets: TargetRepository,
 	private val archers: ArcherRepository,
-	@Value("\${frontend.url:}") private val frontendUrl: String,
+	private val frontendUrl: FrontendUrl,
 ) {
-
-	init {
-		check(frontendUrl.isNotBlank()) { "Set FRONTEND_URL to the frontend's address, which target links point to" }
-	}
 
 	/** The assigned archers of the competition, by target number, each target's by position. */
 	private fun assigned(competitionId: UUID) =
@@ -38,7 +34,7 @@ class TargetCodes(
 		archers.orEmpty().map(::Archer),
 		target.hostTarget,
 		target.targetCode,
-		target.targetCode?.let { "$frontendUrl/join/$it" },
+		target.targetCode?.let { "${frontendUrl.value}/join/$it" },
 	)
 
 	@Transactional(readOnly = true)
