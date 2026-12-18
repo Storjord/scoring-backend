@@ -23,7 +23,7 @@ You need JDK 21 and Docker. Gradle comes with the wrapper.
 
    In PowerShell, set them with `$env:ORGANIZER_USERNAME = "organizer"` and `$env:ORGANIZER_PASSWORD = "pick-anything-local"`. They are the one account that can log in, kept in memory, not in the database; more accounts come in #27. Without them the app refuses to start. The app listens on `http://localhost:8080`. See [Using the API locally](#using-the-api-locally).
 
-   It starts the local database from `compose.yaml` and connects to it. Stop the database with `docker compose down`. Anywhere else, set `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` and `SPRING_DATASOURCE_PASSWORD`; without them the app refuses to start.
+   It starts the local database from `compose.yaml` and connects to it. Stop the database with `docker compose down`. Until the first deployment the schema file is edited in place, so after pulling a schema change, wipe the local database with `docker compose down -v`. Anywhere else, set `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` and `SPRING_DATASOURCE_PASSWORD`; without them the app refuses to start.
 
 4. Before a pull request, run mutation testing. It needs every mutant killed:
 
