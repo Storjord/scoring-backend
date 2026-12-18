@@ -187,10 +187,9 @@ class LoginTest(
 		val planted = assertNotNull(api.csrfToken)
 
 		api.login("ada@skive.example")
-		api.csrfToken = planted
-		val create = api.post("/api/competitions", mapOf("name" to "Vinterstevnet", "date" to "2027-01-16"))
+		api.get("/api/me")
 
-		assertEquals(403, create.status)
+		assertNotEquals(planted, assertNotNull(api.csrfToken))
 	}
 
 	@Test

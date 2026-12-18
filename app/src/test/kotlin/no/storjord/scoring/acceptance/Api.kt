@@ -31,6 +31,7 @@ class Api(port: Int) {
 
 	/** The XSRF-TOKEN cookie's value, or null before the app sets one. */
 	var csrfToken: String? = null
+		private set
 
 	/** A path on the app, or a whole URL on it, as in a redirect. */
 	fun get(path: String) = send("GET", path)

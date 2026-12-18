@@ -84,9 +84,8 @@ class SecurityConfig {
 			}
 			.oauth2Login {
 				it.userInfoEndpoint { userInfo -> userInfo.oidcUserService(onlyAllowed(allowlist)) }
-				it.successHandler(
-					SimpleUrlAuthenticationSuccessHandler(frontendUrl.value).apply { setAlwaysUseDefaultTargetUrl(true) },
-				)
+				// With no request cache and no target parameter, success always lands here.
+				it.successHandler(SimpleUrlAuthenticationSuccessHandler(frontendUrl.value))
 				it.failureHandler(SimpleUrlAuthenticationFailureHandler("${frontendUrl.value}/?login=refused"))
 			}
 			// The frontend reads the token from this cookie, so it can't be HttpOnly.
