@@ -1,13 +1,21 @@
 -- The whole schema. Until the first deployment (#23) this file is edited in place;
 -- after it, changes only come as new migrations (ADR 0002).
 
+-- An account is a Google account that has logged in (R7), known by Google's id
+-- for it. Its email and name are refreshed at each login and only shown.
+create table account (
+    id         uuid primary key,
+    google_sub text not null unique,
+    email      text not null,
+    name       text not null
+);
+
 -- A competition is held on a date, and whoever creates it is its organizer (R30).
--- The organizer is an account's username. Accounts get a table in #27.
 create table competition (
-    id        uuid primary key,
-    name      text not null,
-    date      date not null,
-    organizer text not null
+    id           uuid primary key,
+    name         text not null,
+    date         date not null,
+    organizer_id uuid not null references account (id)
 );
 
 -- A competition has targets numbered 1 to n (R29). A target with a single archer

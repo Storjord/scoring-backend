@@ -13,5 +13,6 @@ class CompetitionEntity(
 	@Id val id: UUID,
 	val name: String,
 	val date: LocalDate,
-	val organizer: String,
+	// The account that created it (R30).
+	val organizerId: UUID,
 )
