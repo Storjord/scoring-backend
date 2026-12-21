@@ -1,9 +1,9 @@
 package no.storjord.scoring.acceptance
 
+import no.storjord.scoring.MockLoginServer
 import no.storjord.scoring.PostgresContainer
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
-import org.springframework.beans.factory.annotation.Value
 import org.springframework.boot.test.context.SpringBootTest
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT
 import org.springframework.boot.test.web.server.LocalServerPort
@@ -14,11 +14,9 @@ import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-@Import(PostgresContainer::class)
+@Import(PostgresContainer::class, MockLoginServer::class)
 class ArcherTest(
 	@LocalServerPort private val port: Int,
-	@Value("\${organizer.username}") private val username: String,
-	@Value("\${organizer.password}") private val password: String,
 ) {
 
 	private lateinit var api: Api
@@ -27,7 +25,8 @@ class ArcherTest(
 	@BeforeEach
 	fun logInAndCreateCompetition() {
 		api = Api(port)
-		assertEquals(204, api.login(username, password).status)
+		api.login("ada@skive.example", "Ada Pil")
+		assertEquals(200, api.get("/api/me").status)
 		archers = newCompetition() + "/archers"
 	}
 

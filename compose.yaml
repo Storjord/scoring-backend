@@ -1,6 +1,6 @@
-# The local database. `./gradlew :app:bootRun` starts it and connects to it
-# through Spring Boot's Docker Compose support. It has no password: it listens
-# on localhost only and holds test data. A deployed database must require one.
+# The local database and a mock Google. `./gradlew :app:bootRun` starts them
+# through Spring Boot's Docker Compose support. The database has no password: it
+# listens on localhost only and holds test data. A deployed database must require one.
 services:
   postgres:
     image: postgres:18
@@ -17,6 +17,14 @@ services:
       interval: 2s
       timeout: 5s
       retries: 15
+
+  # A mock Google for local login: its form takes any email. The app accepts a
+  # login server other than Google's only with the mock-login profile, which only
+  # bootRun turns on.
+  mock-login:
+    image: ghcr.io/navikt/mock-oauth2-server:3.0.1
+    ports:
+      - "127.0.0.1:8090:8080"
 
 volumes:
   postgres-data:

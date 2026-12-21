@@ -1,5 +1,6 @@
 package no.storjord.scoring.acceptance
 
+import no.storjord.scoring.MockLoginServer
 import no.storjord.scoring.PostgresContainer
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
@@ -20,11 +21,9 @@ import kotlin.test.assertTrue
 private val targetCode = Regex("[2-9A-HJKMNP-Z]{6}")
 
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-@Import(PostgresContainer::class)
+@Import(PostgresContainer::class, MockLoginServer::class)
 class TargetCodeTest(
 	@LocalServerPort private val port: Int,
-	@Value("\${organizer.username}") private val username: String,
-	@Value("\${organizer.password}") private val password: String,
 	@Value("\${frontend.url}") private val frontendUrl: String,
 ) {
 
@@ -35,7 +34,8 @@ class TargetCodeTest(
 	@BeforeEach
 	fun logInAndCreateCompetition() {
 		api = Api(port)
-		assertEquals(204, api.login(username, password).status)
+		api.login("ada@skive.example", "Ada Pil")
+		assertEquals(200, api.get("/api/me").status)
 		val competition = newCompetition()
 		archers = "$competition/archers"
 		targets = "$competition/targets"

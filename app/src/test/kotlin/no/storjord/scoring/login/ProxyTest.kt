@@ -1,5 +1,6 @@
 package no.storjord.scoring.login
 
+import no.storjord.scoring.MockLoginServer
 import no.storjord.scoring.PostgresContainer
 import org.junit.jupiter.api.Test
 import org.springframework.boot.test.context.SpringBootTest
@@ -19,7 +20,7 @@ import kotlin.test.assertTrue
  * so in X-Forwarded-Proto. The app must still mark its cookies Secure.
  */
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-@Import(PostgresContainer::class)
+@Import(PostgresContainer::class, MockLoginServer::class)
 class ProxyTest(@LocalServerPort private val port: Int) {
 
 	@Test
