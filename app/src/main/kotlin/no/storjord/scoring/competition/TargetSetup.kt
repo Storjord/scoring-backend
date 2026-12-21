@@ -23,8 +23,8 @@ class TargetSetup(
 	private val archers: ArcherRepository,
 ) {
 
-	private fun lock(competitionId: UUID, organizer: String) {
-		if (competitions.findForUpdateByIdAndOrganizer(competitionId, organizer).isEmpty) throw notFound()
+	private fun lock(competitionId: UUID, organizerId: UUID) {
+		if (competitions.findForUpdateByIdAndOrganizerId(competitionId, organizerId).isEmpty) throw notFound()
 	}
 
 	private fun archer(competitionId: UUID, archerId: UUID) =
@@ -43,8 +43,8 @@ class TargetSetup(
 	}
 
 	// Targets are numbered 1 to n, and one with archers can't be removed (R29).
-	fun count(competitionId: UUID, organizer: String, count: Int) {
-		lock(competitionId, organizer)
+	fun count(competitionId: UUID, organizerId: UUID, count: Int) {
+		lock(competitionId, organizerId)
 		if (archers.existsByCompetitionIdAndTargetGreaterThan(competitionId, count)) throw conflict()
 		val existing = targets.findByCompetitionIdOrderByNumber(competitionId)
 		targets.deleteAll(existing.drop(count))
@@ -52,8 +52,8 @@ class TargetSetup(
 	}
 
 	// One archer at each position, and one bow type on a target and its host target (R25, R34).
-	fun assign(competitionId: UUID, organizer: String, archerId: UUID, target: Int, position: String): Archer {
-		lock(competitionId, organizer)
+	fun assign(competitionId: UUID, organizerId: UUID, archerId: UUID, target: Int, position: String): Archer {
+		lock(competitionId, organizerId)
 		val archer = archer(competitionId, archerId)
 		val count = targets.findByCompetitionIdOrderByNumber(competitionId).size
 		val others = assigned(competitionId)[target].orEmpty().filter { it.id != archerId }
@@ -67,8 +67,8 @@ class TargetSetup(
 		return Archer(archer)
 	}
 
-	fun unassign(competitionId: UUID, organizer: String, archerId: UUID) {
-		lock(competitionId, organizer)
+	fun unassign(competitionId: UUID, organizerId: UUID, archerId: UUID) {
+		lock(competitionId, organizerId)
 		val archer = archer(competitionId, archerId)
 		if (archer.target == null) throw notFound()
 		archer.target = null
@@ -77,16 +77,16 @@ class TargetSetup(
 	}
 
 	// Deleting is allowed until the competition's first entry (R31). Entries come in #5.
-	fun delete(competitionId: UUID, organizer: String, archerId: UUID) {
-		lock(competitionId, organizer)
+	fun delete(competitionId: UUID, organizerId: UUID, archerId: UUID) {
+		lock(competitionId, organizerId)
 		archers.delete(archer(competitionId, archerId))
 		removeBrokenHostTargets(competitionId)
 	}
 
 	// The host is a neighbour with archers of the hosted archer's bow type. A target hosts
 	// at most one other, and a hosted target can't host (R25, R34).
-	fun host(competitionId: UUID, organizer: String, number: Int, host: Int) {
-		lock(competitionId, organizer)
+	fun host(competitionId: UUID, organizerId: UUID, number: Int, host: Int) {
+		lock(competitionId, organizerId)
 		val all = targets.findByCompetitionIdOrderByNumber(competitionId)
 		val hosted = all.getOrNull(number - 1) ?: throw notFound()
 		val assigned = assigned(competitionId)
@@ -100,8 +100,8 @@ class TargetSetup(
 		hosted.hostedBy(host)
 	}
 
-	fun unhost(competitionId: UUID, organizer: String, number: Int) {
-		lock(competitionId, organizer)
+	fun unhost(competitionId: UUID, organizerId: UUID, number: Int) {
+		lock(competitionId, organizerId)
 		val hosted = targets.findByCompetitionIdOrderByNumber(competitionId).getOrNull(number - 1) ?: throw notFound()
 		if (hosted.hostTarget == null) throw notFound()
 		hosted.hostedBy(null)

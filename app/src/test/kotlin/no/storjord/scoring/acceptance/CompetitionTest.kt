@@ -46,9 +46,45 @@ class CompetitionTest(
 	fun `R30 whoever creates a competition becomes its organizer`() {
 		val created = api.post("/api/competitions", mapOf("name" to "Hostcupen", "date" to "2027-10-02"))
 
-		// Until accounts are stored (#27 PR 2), the organizer is Google's id for the account.
-		assertEquals("sub-ada@skive.example", created.json()["organizer"].asString())
-		assertEquals("sub-ada@skive.example", api.get(assertNotNull(created.location)).json()["organizer"].asString())
+		assertEquals("Ada Pil", created.json()["organizer"].asString())
+		assertEquals("Ada Pil", api.get(assertNotNull(created.location)).json()["organizer"].asString())
+	}
+
+	@Test
+	fun `R30 the organizer is shown by the name from the account's latest login`() {
+		val created = api.post("/api/competitions", mapOf("name" to "Hostcupen", "date" to "2027-10-02"))
+		val again = Api(port)
+		again.login("ada@skive.example", "Ada Bue")
+
+		assertEquals("Ada Bue", again.get(assertNotNull(created.location)).json()["organizer"].asString())
+	}
+
+	@Test
+	fun `R30 an organizer Google sends no name for is shown by their email`() {
+		val bo = Api(port)
+		bo.login("bo@skive.example", name = null)
+		val created = bo.post("/api/competitions", mapOf("name" to "Hostcupen", "date" to "2027-10-02"))
+
+		assertEquals("bo@skive.example", created.json()["organizer"].asString())
+		assertEquals("bo@skive.example", bo.get(assertNotNull(created.location)).json()["organizer"].asString())
+	}
+
+	@Test
+	fun `R33 an account whose email changes keeps its competitions`() {
+		val created = api.post("/api/competitions", mapOf("name" to "Hostcupen", "date" to "2027-10-02"))
+		val changed = Api(port)
+		changed.login("ada.pil@skive.example", "Ada Pil", sub = "sub-ada@skive.example")
+
+		assertEquals(200, changed.get(assertNotNull(created.location)).status)
+	}
+
+	@Test
+	fun `R33 another account with the same email doesn't see the competition`() {
+		val created = api.post("/api/competitions", mapOf("name" to "Hostcupen", "date" to "2027-10-02"))
+		val other = Api(port)
+		other.login("ada@skive.example", "Ada Pil", sub = "sub-another-ada")
+
+		assertEquals(404, other.get(assertNotNull(created.location)).status)
 	}
 
 	@Test

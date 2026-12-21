@@ -76,14 +76,19 @@ class SecurityConfig {
 	}
 
 	@Bean
-	fun securityFilterChain(http: HttpSecurity, allowlist: Allowlist, frontendUrl: FrontendUrl): SecurityFilterChain =
+	fun securityFilterChain(
+		http: HttpSecurity,
+		allowlist: Allowlist,
+		accounts: Accounts,
+		frontendUrl: FrontendUrl,
+	): SecurityFilterChain =
 		http
 			.authorizeHttpRequests {
 				it.dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
 				it.anyRequest().authenticated()
 			}
 			.oauth2Login {
-				it.userInfoEndpoint { userInfo -> userInfo.oidcUserService(onlyAllowed(allowlist)) }
+				it.userInfoEndpoint { userInfo -> userInfo.oidcUserService(onlyAllowed(allowlist, accounts)) }
 				// With no request cache and no target parameter, success always lands here.
 				it.successHandler(SimpleUrlAuthenticationSuccessHandler(frontendUrl.value))
 				it.failureHandler(SimpleUrlAuthenticationFailureHandler("${frontendUrl.value}/?login=refused"))
@@ -103,13 +108,16 @@ class SecurityConfig {
 			}
 			.build()
 
-	private fun onlyAllowed(allowlist: Allowlist): OAuth2UserService<OidcUserRequest, OidcUser> {
+	// An allowed login is remembered as an account, with its email and name refreshed.
+	private fun onlyAllowed(allowlist: Allowlist, accounts: Accounts): OAuth2UserService<OidcUserRequest, OidcUser> {
 		val google = OidcUserService()
 		return OAuth2UserService { request ->
 			val account = google.loadUser(request)
 			if (account.emailVerified != true || account.email !in allowlist) {
 				throw OAuth2AuthenticationException(OAuth2ErrorCodes.ACCESS_DENIED)
 			}
+			// Past the allowlist, the email is known.
+			accounts.remember(account.name, account.email!!, account.displayName()!!)
 			account
 		}
 	}

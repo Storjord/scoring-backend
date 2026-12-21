@@ -38,16 +38,16 @@ class TargetCodes(
 	)
 
 	@Transactional(readOnly = true)
-	fun targets(competitionId: UUID, organizer: String): List<Target> {
-		if (competitions.findByIdAndOrganizer(competitionId, organizer).isEmpty) throw notFound()
+	fun targets(competitionId: UUID, organizerId: UUID): List<Target> {
+		if (competitions.findByIdAndOrganizerId(competitionId, organizerId).isEmpty) throw notFound()
 		val assigned = assigned(competitionId)
 		return targets.findByCompetitionIdOrderByNumber(competitionId).map { view(it, assigned[it.number]) }
 	}
 
 	// A new code stops the old one working. A hosted target has none (R5, R25). Locking
 	// the competition keeps a concurrent host target change from slipping in between.
-	fun replace(competitionId: UUID, organizer: String, number: Int): Target {
-		val locked = competitions.findForUpdateByIdAndOrganizer(competitionId, organizer).isPresent
+	fun replace(competitionId: UUID, organizerId: UUID, number: Int): Target {
+		val locked = competitions.findForUpdateByIdAndOrganizerId(competitionId, organizerId).isPresent
 		val target = targets.findByCompetitionIdOrderByNumber(competitionId).getOrNull(number - 1)
 		if (!locked || target == null) throw notFound()
 		if (target.hostTarget != null) throw conflict()

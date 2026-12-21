@@ -7,9 +7,9 @@ import java.util.Optional
 import java.util.UUID
 
 interface CompetitionRepository : JpaRepository<CompetitionEntity, UUID> {
-	fun findByIdAndOrganizer(id: UUID, organizer: String): Optional<CompetitionEntity>
+	fun findByIdAndOrganizerId(id: UUID, organizerId: UUID): Optional<CompetitionEntity>
 
 	// Locks the competition's row until the transaction ends, so changes to its setup happen one at a time.
 	@Lock(LockModeType.PESSIMISTIC_WRITE)
-	fun findForUpdateByIdAndOrganizer(id: UUID, organizer: String): Optional<CompetitionEntity>
+	fun findForUpdateByIdAndOrganizerId(id: UUID, organizerId: UUID): Optional<CompetitionEntity>
 }

@@ -7,6 +7,7 @@ import jakarta.validation.constraints.Pattern
 import jakarta.validation.constraints.Size
 import org.hibernate.exception.ConstraintViolationException
 import org.hibernate.exception.ConstraintViolationException.ConstraintKind
+import no.storjord.scoring.login.Accounts
 import org.springframework.dao.DataIntegrityViolationException
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
@@ -54,10 +55,11 @@ class ArcherController(
 	private val competitions: CompetitionRepository,
 	private val archers: ArcherRepository,
 	private val setup: TargetSetup,
+	private val accounts: Accounts,
 ) {
 
 	private fun owns(competitionId: UUID, organizer: Principal) =
-		competitions.findByIdAndOrganizer(competitionId, organizer.name).isPresent
+		competitions.findByIdAndOrganizerId(competitionId, accounts.idOf(organizer)).isPresent
 
 	// The unique key on membership number decides, so two calls at once can't both pass (R28).
 	// The id is a random UUID, so that key is the only unique one that can fail.
@@ -88,5 +90,5 @@ class ArcherController(
 	@DeleteMapping("/{archerId}")
 	@ResponseStatus(HttpStatus.NO_CONTENT)
 	fun delete(@PathVariable competitionId: UUID, @PathVariable archerId: UUID, organizer: Principal) =
-		setup.delete(competitionId, organizer.name, archerId)
+		setup.delete(competitionId, accounts.idOf(organizer), archerId)
 }
