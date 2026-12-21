@@ -8,7 +8,8 @@ import java.util.Optional
 import java.util.UUID
 
 interface AccountRepository : JpaRepository<AccountEntity, UUID> {
-	fun findByGoogleSub(googleSub: String): Optional<AccountEntity>
+	@Query("select id from account where google_sub = :googleSub", nativeQuery = true)
+	fun idOf(googleSub: String): Optional<UUID>
 
 	// One statement, so two logins of a new account at once can't both insert it.
 	@Transactional

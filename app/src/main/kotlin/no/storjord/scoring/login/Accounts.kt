@@ -16,7 +16,7 @@ class Accounts(private val accounts: AccountRepository) {
 		accounts.upsert(UUID.randomUUID(), googleSub, email, name)
 
 	// Every login is remembered before its session starts, so the account exists.
-	fun idOf(login: Principal): UUID = accounts.findByGoogleSub(login.name).orElseThrow().id
+	fun idOf(login: Principal): UUID = accounts.idOf(login.name).orElseThrow()
 
 	fun nameOf(id: UUID): String = accounts.findById(id).orElseThrow().name
 }

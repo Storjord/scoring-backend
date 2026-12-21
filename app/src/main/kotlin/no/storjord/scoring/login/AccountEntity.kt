@@ -5,12 +5,10 @@ import jakarta.persistence.Id
 import jakarta.persistence.Table
 import java.util.UUID
 
-// Only Accounts reads it; logins write it with an upsert in AccountRepository.
+// Only what is read back. Logins write the whole row with an upsert in AccountRepository.
 @Entity
 @Table(name = "account")
 class AccountEntity(
 	@Id val id: UUID,
-	val googleSub: String,
-	val email: String,
 	val name: String,
 )
