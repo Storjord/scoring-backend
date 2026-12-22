@@ -23,6 +23,9 @@ jobs:
       # Mutation testing reruns the tests for every mutant, so only on pull requests.
       - if: github.event_name == 'pull_request'
         run: ./gradlew pitest --console=plain
+      # A broken Dockerfile shows up here, not in the deploy from main (#23).
+      - if: github.event_name == 'pull_request'
+        run: docker build .
       - if: failure()
         uses: actions/upload-artifact@v7
         with:

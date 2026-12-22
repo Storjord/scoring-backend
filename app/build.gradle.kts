@@ -7,6 +7,7 @@ plugins {
 
 dependencies {
 	implementation(project(":rules"))
+	implementation("org.springframework.boot:spring-boot-starter-actuator")
 	implementation("org.springframework.boot:spring-boot-starter-data-jpa")
 	implementation("org.springframework.boot:spring-boot-starter-flyway")
 	implementation("org.springframework.boot:spring-boot-starter-security")
@@ -30,6 +31,8 @@ tasks.bootRun {
 	systemProperty("spring.docker.compose.file", rootProject.file("compose.yaml").path)
 	// Local runs use plain HTTP, where a Secure cookie is never sent back.
 	systemProperty("server.servlet.session.cookie.secure", "false")
+	// A __Host- cookie must be Secure, or browsers drop it.
+	systemProperty("server.servlet.session.cookie.name", "SESSION")
 	// Target links point to a frontend dev server on this machine (R5).
 	systemProperty("frontend.url", "http://localhost:5173")
 	// Login goes to the mock Google in compose.yaml, with invented settings (R7).
@@ -42,6 +45,11 @@ tasks.bootRun {
 		"organizer.emails",
 		System.getenv("ORGANIZER_EMAILS") ?: "arrangor@skive.example,ny@skive.example",
 	)
+}
+
+// A fixed name, for the Dockerfile to copy.
+tasks.bootJar {
+	archiveFileName = "app.jar"
 }
 
 // Hibernate subclasses entities for lazy loading, and Kotlin classes are final.
