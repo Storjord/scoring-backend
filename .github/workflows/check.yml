@@ -31,3 +31,26 @@ jobs:
         with:
           name: reports
           path: "**/build/reports/"
+
+  # Deploys the commit check just passed, never a newer one (ADR 0003).
+  deploy:
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # DEPLOY_API_KEY lives in this environment, which only main can use.
+    environment: production
+    # One deploy at a time, in order.
+    concurrency:
+      group: deploy
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      # Builds the image, pushes it to GHCR tagged with the commit SHA, and tells
+      # Omegon to run that tag. Pinned to v1.0.0's commit, as it gets the deploy key.
+      - uses: omegon-cloud/deploy@68ffa09cda6309472102195c771e7d4fc9f8944d # v1.0.0
+        with:
+          deploy-api-key: ${{ secrets.DEPLOY_API_KEY }}
+          build: 'true'
