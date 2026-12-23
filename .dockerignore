@@ -6,3 +6,7 @@
 .postman
 postman
 **/build
+# Local secrets never go into the build context.
+.env
+.env.*
+*.env
