@@ -85,6 +85,8 @@ class SecurityConfig {
 		http
 			.authorizeHttpRequests {
 				it.dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
+				// The host's health check, before it sends traffic to a new version (#23).
+				it.requestMatchers("/actuator/health").permitAll()
 				it.anyRequest().authenticated()
 			}
 			.oauth2Login {
