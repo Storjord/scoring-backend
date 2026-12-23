@@ -33,9 +33,9 @@ private const val GOOGLE = "https://accounts.google.com"
  * back to the frontend: to FRONTEND_URL, or to FRONTEND_URL/?login=refused with
  * no reason, so nothing leaks about who is on the allowlist. Every /api call
  * needs a login. The session lives in a cookie whose flags are set in
- * application.properties. CSRF uses Spring's SPA mode: every response sets the
- * XSRF-TOKEN cookie, and every call except GET must send it back in the
- * X-XSRF-TOKEN header.
+ * application.properties. CSRF works as in Spring's SPA mode: every response sets
+ * the XSRF-TOKEN cookie, and every call except GET must send it back in the
+ * X-XSRF-TOKEN header. Unlike SPA mode, a form field doesn't count.
  */
 @Configuration(proxyBeanMethods = false)
 class SecurityConfig {
@@ -97,8 +97,8 @@ class SecurityConfig {
 			}
 			// The frontend reads the token from this cookie, so it can't be HttpOnly.
 			.csrf {
-				it.spa()
 				it.csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
+				it.csrfTokenRequestHandler(HeaderOnlyCsrfTokenRequestHandler())
 			}
 			// Login always lands on the frontend, so don't keep a session per refused call.
 			.requestCache { it.disable() }
