@@ -115,4 +115,60 @@ class CompetitionTest(
 	fun `R30 a competition that doesn't exist is not found`() {
 		assertEquals(404, api.get("/api/competitions/${UUID.randomUUID()}").status)
 	}
+
+	@Test
+	fun `R33 an organizer lists only their own competitions`() {
+		val cato = Api(port)
+		cato.login("ada@skive.example", "Cato Pil", sub = "sub-lists-own")
+		val created = cato.post("/api/competitions", mapOf("name" to "Vinterstevnet", "date" to "2027-01-16"))
+		api.post("/api/competitions", mapOf("name" to "Hostcupen", "date" to "2027-10-02"))
+
+		val list = cato.get("/api/competitions")
+
+		assertEquals(200, list.status)
+		assertEquals(listOf(cato.get(assertNotNull(created.location)).json()), list.json().toList())
+	}
+
+	@Test
+	fun `R33 an account with no competitions gets an empty list`() {
+		val cato = Api(port)
+		cato.login("ada@skive.example", "Cato Pil", sub = "sub-lists-none")
+
+		val list = cato.get("/api/competitions")
+
+		assertEquals(200, list.status)
+		assertEquals("[]", list.body)
+	}
+
+	@Test
+	fun `R33 competitions are listed newest date first, then by name in Norwegian order`() {
+		val cato = Api(port)
+		cato.login("ada@skive.example", "Cato Pil", sub = "sub-lists-in-order")
+		listOf(
+			"Årsstevnet" to "2027-01-16",
+			"vinterstevnet" to "2027-01-16",
+			"Østcupen" to "2027-01-16",
+			"Adventstevnet" to "2026-12-05",
+			"Ærescupen" to "2027-01-16",
+			"Klubbstevnet" to "2027-01-16",
+			"Zoocupen" to "2027-01-16",
+			"Hostcupen" to "2027-10-02",
+		).forEach { (name, date) ->
+			assertEquals(201, cato.post("/api/competitions", mapOf("name" to name, "date" to date)).status)
+		}
+
+		assertEquals(
+			listOf(
+				"Hostcupen",
+				"Klubbstevnet",
+				"vinterstevnet",
+				"Zoocupen",
+				"Ærescupen",
+				"Østcupen",
+				"Årsstevnet",
+				"Adventstevnet",
+			),
+			cato.get("/api/competitions").json().toList().map { it["name"].asString() },
+		)
+	}
 }

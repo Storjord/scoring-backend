@@ -42,4 +42,15 @@ class CompetitionAccessTest(
 		assertEquals(400, create("Vinter\nstevnet"))
 		assertEquals(400, create("Vinter\tstevnet"))
 	}
+
+	@Test
+	fun `R33 competitions with the same date and name, ignoring case, are listed by id`() {
+		val cato = Api(port)
+		cato.login("ada@skive.example", sub = "sub-lists-ties")
+		val ids = List(8) { if (it % 2 == 0) "Vinterstevnet" else "vinterstevnet" }.map {
+			cato.post("/api/competitions", mapOf("name" to it, "date" to "2027-01-16")).json()["id"].asString()
+		}
+
+		assertEquals(ids.sorted(), cato.get("/api/competitions").json().toList().map { it["id"].asString() })
+	}
 }
