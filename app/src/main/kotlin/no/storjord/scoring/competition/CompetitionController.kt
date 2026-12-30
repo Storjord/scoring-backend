@@ -42,6 +42,15 @@ class CompetitionController(private val competitions: CompetitionRepository, pri
 		return ResponseEntity.created(URI.create("/api/competitions/${entity.id}")).body(view(entity))
 	}
 
+	// Only the account's own competitions, so they all have the same organizer (R33).
+	@GetMapping
+	fun list(organizer: Principal): List<Competition> {
+		val organizerId = accounts.idOf(organizer)
+		val organizerName = accounts.nameOf(organizerId)
+		return competitions.listByOrganizerId(organizerId)
+			.map { Competition(it.id, it.name, it.date, organizerName) }
+	}
+
 	// Another organizer's competition answers as if it didn't exist (R33).
 	@GetMapping("/{id}")
 	fun find(@PathVariable id: UUID, organizer: Principal): ResponseEntity<Competition> =
